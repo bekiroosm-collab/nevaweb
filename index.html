@@ -1,38 +1,881 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f8f7fc">
-<meta name="description" content="NevaWebDesign ile işletmenize özel web tasarım, e-ticaret siteleri ve yönetim panelleri. Projelerimizi inceleyin, ihtiyaçlarınıza özel teklif alın.">
-<link rel="icon" type="image/png" href="/neva-yeni-logo.png"><link rel="apple-touch-icon" href="/neva-yeni-logo.png"><title>NevaWebDesign | Web Tasarım, E-Ticaret ve Özel Yazılım</title><link rel="canonical" href="https://nevawebdesign.com.tr/"><meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:type" content="website"><meta property="og:locale" content="tr_TR"><meta property="og:site_name" content="NevaWebDesign"><meta property="og:title" content="NevaWebDesign | Web Tasarım, E-Ticaret ve Özel Yazılım"><meta property="og:description" content="NevaWebDesign ile işletmenize özel web tasarım, e-ticaret siteleri ve yönetim panelleri. Projelerimizi inceleyin, ihtiyaçlarınıza özel teklif alın."><meta property="og:url" content="https://nevawebdesign.com.tr/"><meta property="og:image" content="https://nevawebdesign.com.tr/neva-yeni-logo.png"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="NevaWebDesign | Web Tasarım, E-Ticaret ve Özel Yazılım"><meta name="twitter:description" content="NevaWebDesign ile işletmenize özel web tasarım, e-ticaret siteleri ve yönetim panelleri. Projelerimizi inceleyin, ihtiyaçlarınıza özel teklif alın."><meta name="twitter:image" content="https://nevawebdesign.com.tr/neva-yeni-logo.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"NevaWebDesign","url":"https://nevawebdesign.com.tr/","logo":"https://nevawebdesign.com.tr/neva-yeni-logo.png","sameAs":["https://www.instagram.com/nevawebdesigncomtr/"],"description":"NevaWebDesign ile işletmenize özel web tasarım, e-ticaret siteleri ve yönetim panelleri. Projelerimizi inceleyin, ihtiyaçlarınıza özel teklif alın."}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NEVA — işletmelere çalışan yazılım ve otomasyon sistemleri kurar. Kurarız, işletiriz, raporlarız.">
+<title>NEVA — İşletme Sistemleri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
-:root{--ink:#171325;--sub:#6f697d;--purple:#7041d9;--purple2:#9664ed;--bg:#faf9fd;--line:#e8e4ef;--card:#fff;--shadow:0 24px 70px rgba(41,25,73,.08)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:white;color:var(--ink);font-family:'DM Sans',system-ui,sans-serif}button,input,textarea{font:inherit}a{color:inherit;text-decoration:none}button{cursor:pointer}.container{max-width:1200px;margin:auto;padding:0 28px}.muted{color:var(--sub)}.eyebrow{font-size:12px;letter-spacing:2.1px;text-transform:uppercase;font-weight:800;color:var(--purple)}h1,h2,h3{font-family:Manrope,system-ui,sans-serif;letter-spacing:-.055em}h1{font-size:clamp(46px,6vw,84px);line-height:1.09;margin:18px 0 24px;font-weight:800}h2{font-size:clamp(32px,4.2vw,53px);line-height:1.17;margin:14px 0 17px}h3{font-size:21px;letter-spacing:-.04em}.lead{font-size:18px;line-height:1.8;color:var(--sub);max-width:610px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:13px;padding:15px 23px;font-size:14px;font-weight:800;border:1px solid transparent;transition:transform .2s,background .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px)}.primary{background:var(--purple);color:white;box-shadow:0 12px 25px #7041d926}.primary:hover{background:#5e2fc8}.secondary{border-color:#ded7e9;background:#fff;color:var(--ink)}.secondary:hover{background:#f5f1fc}.actions{display:flex;gap:12px;flex-wrap:wrap}.navwrap{position:sticky;top:0;z-index:30;background:#ffffffed;backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav{height:78px;display:flex;justify-content:space-between;align-items:center;gap:22px}.brand{display:inline-flex;align-items:center;gap:10px;font-size:20px;font-weight:900;letter-spacing:-1px;white-space:nowrap}.brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:#241536;color:#fff;font-size:21px;font-weight:900}.brand b{color:var(--purple)}.navlinks{display:flex;gap:28px;align-items:center;font-size:14px;font-weight:700}.navlinks a:hover{color:var(--purple)}.navcta{white-space:nowrap}.menubtn{display:none;border:1px solid var(--line);background:white;border-radius:10px;padding:9px 12px;font-size:21px}.mobilemenu{display:none}.hero{padding:110px 0 100px;overflow:hidden;background:radial-gradient(ellipse at 80% 18%,#e8dbff 0,transparent 38%),linear-gradient(180deg,#fbfaff,#fff)}.hero-grid{display:grid;grid-template-columns:1.07fr .93fr;gap:45px;align-items:center}.hero h1 em{color:var(--purple);font-style:normal}.hero .lead{margin-bottom:32px}.micro{display:flex;gap:17px;align-items:center;flex-wrap:wrap;margin-top:32px;font-size:13px;color:var(--sub);font-weight:700}.micro span:before{content:'✓';color:var(--purple);margin-right:7px}.visual{position:relative;min-height:440px;display:grid;place-items:center}.visual:before{content:'';position:absolute;inset:28px 0 0 30px;background:linear-gradient(145deg,#e9ddff,#f7f3ff);border-radius:40px;transform:rotate(-7deg)}.dashboard{position:relative;width:100%;max-width:500px;background:#21182f;color:#fff;border-radius:22px;box-shadow:0 35px 70px #25153d40;overflow:hidden;transform:rotate(3deg)}.dashbar{display:flex;align-items:center;justify-content:space-between;padding:19px 22px;border-bottom:1px solid #44354f;font-size:13px}.dashbar strong{font-size:17px}.dashbody{padding:28px}.dashbody h3{font-size:27px;line-height:1.2;letter-spacing:-1px;margin:0 0 10px}.dashbody p{color:#b9aacd;font-size:13px;line-height:1.6}.dashcards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:26px}.dashcard{border:1px solid #534365;background:#342641;padding:19px;border-radius:13px}.dashcard small{color:#bdb0ce}.dashcard strong{display:block;font-size:23px;margin-top:9px}.dashline{height:9px;background:linear-gradient(90deg,#aa80ff 65%,#554367 65%);border-radius:12px;margin-top:27px}.floating{position:absolute;bottom:9px;left:-20px;background:#fff;box-shadow:var(--shadow);padding:15px 20px;border-radius:14px;font-size:13px;font-weight:800;transform:rotate(-4deg)}section{padding:100px 0}.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:38px}.sectionhead p{max-width:540px;line-height:1.8}.light{background:var(--bg)}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:19px}.service{background:#fff;border:1px solid var(--line);border-radius:22px;padding:32px;min-height:252px;transition:transform .2s,box-shadow .2s}.service:hover,.work:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.service-icon{display:grid;place-items:center;width:53px;height:53px;background:#f0e8ff;color:var(--purple);font-size:23px;border-radius:15px}.service p,.work p{color:var(--sub);line-height:1.8;font-size:15px}.service h3{margin:25px 0 8px}.workgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.work{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:23px;background:white;transition:.2s}.work-cover{height:215px;display:flex;align-items:center;justify-content:center;padding:25px;background:#eee7ff;position:relative}.work-cover img{max-width:76%;max-height:125px;object-fit:contain;filter:drop-shadow(0 10px 16px #2b154029)}.work-cover.berber{background:linear-gradient(135deg,#2b2036,#5c3e83);color:white}.work-cover.cadde{background:#fff0e8}.work-cover.academy{background:#eef2ff}.work-cover.garden{background:#eff9f2}.work-body{padding:25px;display:flex;flex-direction:column;flex:1}.work-body h3{margin:12px 0 5px}.work-body p{margin:0 0 24px}.work-body a{margin-top:auto;color:var(--purple);font-size:14px;font-weight:800}.pill{display:inline-block;align-self:flex-start;font-size:11px;letter-spacing:.4px;font-weight:800;background:#f1ecfa;color:#5b3897;border-radius:99px;padding:7px 10px}.work-cover.berber .window{width:100%;max-width:290px;background:#221b2b;border:1px solid #826e9d;border-radius:14px;padding:18px;box-shadow:0 20px 35px #0005}.window b{font-size:23px}.window .rows{display:flex;gap:7px;margin-top:24px}.window .rows i{display:block;height:55px;flex:1;background:#5c4773;border-radius:8px}.window .rows i:nth-child(2){background:#aa7fea}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.step{border-left:3px solid var(--purple);padding:12px 25px}.step b{color:var(--purple);font-size:14px}.step p{color:var(--sub);line-height:1.75}.aboutgrid{display:grid;grid-template-columns:1fr 1fr;gap:75px;align-items:center}.aboutpanel{padding:35px;background:#241934;color:#fff;border-radius:26px}.aboutpanel h3{font-size:30px;line-height:1.35;margin-top:0}.aboutpanel p{color:#d1c5de;line-height:1.8}.abouttags{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.abouttags span{border:1px solid #655375;border-radius:99px;padding:10px 14px;font-size:13px}.checklist{padding:0;list-style:none}.checklist li{padding:12px 0;color:var(--sub);line-height:1.6}.checklist li:before{content:'✓';color:var(--purple);font-weight:900;margin-right:12px}.contactbox{border-radius:28px;padding:65px 65px;background:radial-gradient(ellipse at right top,#583a7b,#21172e 62%);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:30px}.contactbox h2{max-width:660px}.contactbox p{color:#d4c9e0;line-height:1.8}.contactbox .btn{background:#fff;color:#261936;white-space:nowrap}footer{border-top:1px solid var(--line);padding:35px 0;color:var(--sub);font-size:13px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footlinks{display:flex;gap:20px}.footlinks a:hover{color:var(--purple)}
-@media(max-width:1050px){.navlinks{gap:15px}.hero-grid{gap:24px}.workgrid{grid-template-columns:repeat(2,1fr)}}@media(max-width:850px){.navlinks,.navcta{display:none}.menubtn{display:block}.mobilemenu.open{display:flex;flex-direction:column;gap:0;padding:0 28px 20px;background:#fff;border-top:1px solid var(--line)}.mobilemenu a{padding:14px 0;border-bottom:1px solid var(--line);font-weight:700}.hero-grid,.aboutgrid{grid-template-columns:1fr}.hero{padding:75px 0}.visual{min-height:380px;max-width:570px;width:100%;margin:auto}.grid3{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}.contactbox{padding:40px;display:block}.contactbox .btn{margin-top:16px}}@media(max-width:590px){.container{padding:0 20px}.brand{font-size:17px}.brand-mark{width:34px;height:34px}section{padding:70px 0}.hero{padding:58px 0 72px}h1{font-size:clamp(40px,11vw,57px);letter-spacing:-2px}.lead{font-size:16px}.visual{min-height:300px}.dashboard{transform:none}.floating{left:0;bottom:-10px}.dashbody{padding:18px}.dashcard{padding:13px}.dashcard strong{font-size:19px}.grid3,.workgrid{grid-template-columns:1fr}.sectionhead{display:block}.service{min-height:0}.contactbox{padding:32px 25px}.actions .btn{width:100%}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
-.brand-logo{width:44px;height:44px;object-fit:cover;border-radius:50%;flex-shrink:0;display:block}@media(max-width:480px){.brand-logo{width:36px;height:36px}}
-/* Teklif formu */
-.quote-section{padding:72px 0}.quote-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:34px;align-items:start}.quote-intro h2{font-size:clamp(30px,4vw,48px);line-height:1.12;margin:12px 0 18px}.quote-intro p{color:#667085;line-height:1.8}.quote-points{display:grid;gap:12px;margin-top:25px}.quote-points span{display:flex;gap:10px;align-items:center;font-weight:650}.quote-points span:before{content:'✓';color:#8c32ec}.quote-form{background:white;border:1px solid #e9e3f2;border-radius:24px;padding:30px;box-shadow:0 15px 50px rgba(40,20,70,.06)}.quote-form h3{font-size:24px;margin:0 0 7px}.quote-form .quote-hint{font-size:14px;color:#667085;margin:0 0 24px}.quote-fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}.quote-field{display:flex;flex-direction:column;gap:7px}.quote-field.full{grid-column:1/-1}.quote-field label{font-size:13px;font-weight:700;color:#292237}.quote-field input,.quote-field select,.quote-field textarea{font:inherit;width:100%;border:1px solid #ded9e7;border-radius:11px;background:#fff;padding:13px 14px;color:#292237;outline:none;min-width:0}.quote-field textarea{resize:vertical;min-height:110px}.quote-field input:focus,.quote-field select:focus,.quote-field textarea:focus{border-color:#9a48f0;box-shadow:0 0 0 3px #9a48f01c}.quote-submit{margin-top:20px;background:#8c32ec;border:0;color:white;border-radius:12px;padding:15px 22px;font:inherit;font-weight:750;cursor:pointer;width:100%}.quote-submit:hover{background:#7423cf}.quote-note{font-size:12px;color:#667085;line-height:1.6;margin:12px 0 0}@media(max-width:800px){.quote-layout{grid-template-columns:1fr}.quote-section{padding:55px 0}}@media(max-width:520px){.quote-form{padding:20px}.quote-fields{grid-template-columns:1fr}}
+  :root {
+    --bg: #0B1220;
+    --bg-2: #0E1828;
+    --bg-3: #111F33;
+    --blue: #2E7CF6;
+    --cyan: #22D3EE;
+    --cyan-glow: rgba(34, 211, 238, 0.15);
+    --text: #FFFFFF;
+    --muted: #94A3B8;
+    --muted-2: #64748B;
+    --border: rgba(46,124,246,0.2);
+    --border-strong: rgba(34,211,238,0.5);
+    --radius: 24px;
+    --shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
 
-/* NevaWebDesign fiyatlandirma */
-.pricing-section{padding:86px 0}.pricing-head{text-align:center;max-width:720px;margin:0 auto 35px}.pricing-head h2{font-size:clamp(30px,4vw,48px);line-height:1.15;margin:10px 0}.pricing-head p{color:var(--sub);line-height:1.7}.pricing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.price-card{position:relative;display:flex;flex-direction:column;gap:16px;padding:30px;border:1px solid #e6e0f0;border-radius:22px;background:#fff;box-shadow:0 12px 35px rgba(40,25,70,.035)}.price-card.featured{border:2px solid #8e55e8;box-shadow:0 16px 45px rgba(112,65,217,.12)}.price-card .price-tag{align-self:flex-start;font-size:12px;font-weight:800;color:#7138d4;background:#f2ebff;padding:6px 11px;border-radius:100px}.price-card h3{font-size:22px;margin:0}.price-card .price-value{font-size:36px;font-weight:850;letter-spacing:-1.5px;color:#241735}.price-card .price-value small{font-size:14px;letter-spacing:0;font-weight:500;color:var(--sub)}.price-card p{color:var(--sub);margin:0;line-height:1.6;font-size:14px}.price-card ul{padding:0;margin:0;list-style:none;display:grid;gap:12px;flex:1}.price-card li{font-size:14px;line-height:1.45}.price-card li:before{content:'✓';font-weight:800;color:#7c43d8;margin-right:9px}.price-action{display:block;text-align:center;padding:14px 12px;border-radius:12px;background:#26173b;color:white!important;font-weight:750;text-decoration:none}.featured .price-action{background:#7840d9}.price-extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}.price-extra{border:1px solid #e9e4f0;border-radius:14px;background:#fff;padding:18px}.price-extra b{display:block;font-size:14px}.price-extra strong{display:block;color:#7138d4;font-size:21px;margin-top:7px}.price-disclaimer{font-size:12px;line-height:1.7;color:var(--sub);margin-top:18px}@media(max-width:850px){.pricing-grid{grid-template-columns:1fr}.price-extras{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:500px){.price-extras{grid-template-columns:1fr}.pricing-section{padding:60px 0}.price-card{padding:23px}}
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+  @media (max-width: 768px) {
+    .container { padding: 0 20px; }
+  }
+
+  section {
+    padding: 160px 0;
+    position: relative;
+  }
+  @media (max-width: 768px) {
+    section { padding: 100px 0; }
+  }
+
+  .eyebrow {
+    color: var(--cyan);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .eyebrow::before {
+    content: '';
+    width: 32px;
+    height: 2px;
+    background: var(--cyan);
+    box-shadow: 0 0 10px var(--cyan);
+  }
+
+  h1, h2, h3 {
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+  h1 { font-size: clamp(48px, 8vw, 96px); }
+  h2 { font-size: clamp(36px, 6vw, 72px); margin-bottom: 24px; }
+  h3 { font-size: clamp(22px, 3.5vw, 32px); margin-bottom: 16px; }
+  .accent { color: var(--cyan); }
+  .lead {
+    color: var(--muted);
+    font-size: clamp(17px, 2.2vw, 20px);
+    max-width: 680px;
+    line-height: 1.7;
+  }
+
+  /* BUTTONS */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 32px;
+    border-radius: 14px;
+    font-weight: 600;
+    font-size: 16px;
+    transition: all .3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    border: 1px solid transparent;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn::after {
+    content: '→';
+    transition: transform .3s ease;
+  }
+  .btn:hover::after {
+    transform: translateX(4px);
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--cyan), var(--blue));
+    color: var(--bg);
+    box-shadow: 0 8px 24px rgba(34,211,238,0.3);
+  }
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(34,211,238,0.4);
+  }
+  .btn-ghost {
+    background: rgba(255,255,255,0.03);
+    color: var(--text);
+    border-color: var(--border);
+    backdrop-filter: blur(10px);
+  }
+  .btn-ghost:hover {
+    background: rgba(34,211,238,0.05);
+    border-color: var(--border-strong);
+    color: var(--cyan);
+    transform: translateY(-2px);
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 24px 0;
+    transition: all .4s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(16px);
+    background: rgba(11,18,32,0.8);
+  }
+  nav.scrolled {
+    padding: 12px 0;
+    background: rgba(11,18,32,0.95);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: 1.5px;
+  }
+  .brand-mark {
+    width: 32px; height: 32px;
+    transition: transform .3s ease;
+  }
+  .brand:hover .brand-mark {
+    transform: rotate(5deg) scale(1.05);
+  }
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    font-size: 15px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .nav-links a {
+    transition: color .2s ease;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--cyan);
+    transition: width .3s ease;
+  }
+  .nav-links a:hover {
+    color: var(--text);
+  }
+  .nav-links a:hover::after {
+    width: 100%;
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    nav { padding: 16px 0; }
+    nav.scrolled { padding: 10px 0; }
+  }
+
+  /* HERO */
+  .hero {
+    padding: 240px 0 180px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -30%; right: -15%;
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(46,124,246,0.25), transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: pulse 8s ease-in-out infinite;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -20%; left: -10%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(34,211,238,0.15), transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: pulse 10s ease-in-out infinite reverse;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+  }
+  .hero h1 { margin-bottom: 36px; }
+  .hero h1 span { display: block; }
+  .hero-ctas {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 48px;
+  }
+
+  /* PRODUCTS */
+  .products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 28px;
+    margin-top: 80px;
+  }
+  .product {
+    padding: 40px;
+    background: linear-gradient(135deg, var(--bg-2), var(--bg-3));
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    position: relative;
+    transition: all .4s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+  }
+  .product::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--cyan), var(--blue));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .4s ease;
+  }
+  .product:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-8px);
+    box-shadow: var(--shadow), 0 0 40px var(--cyan-glow);
+  }
+  .product:hover::before {
+    transform: scaleX(1);
+  }
+  .product h3 { margin-bottom: 12px; }
+  .product p { color: var(--muted); font-size: 16px; line-height: 1.7; }
+  .badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-top: 24px;
+    text-transform: uppercase;
+  }
+  .badge-live { 
+    background: linear-gradient(135deg, var(--cyan), var(--blue));
+    color: var(--bg);
+    box-shadow: 0 4px 16px rgba(34,211,238,0.4);
+  }
+  .badge-soon { 
+    background: rgba(148,163,184,0.1);
+    color: var(--muted); 
+    border: 1px solid var(--border);
+  }
+
+  /* HOW IT WORKS */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+    margin-top: 80px;
+  }
+  .step {
+    padding: 40px;
+    background: linear-gradient(135deg, var(--bg-2), var(--bg-3));
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: all .3s ease;
+  }
+  .step:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-4px);
+  }
+  .step-num {
+    color: var(--cyan);
+    font-weight: 900;
+    font-size: 48px;
+    line-height: 1;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, var(--cyan), var(--blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .step h3 { font-size: 24px; }
+  .step p { color: var(--muted); font-size: 15px; line-height: 1.7; }
+
+  /* COMPARE */
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: 80px;
+  }
+  @media (max-width: 768px) { .compare { grid-template-columns: 1fr; } }
+  .compare-col {
+    padding: 48px 40px;
+    background: linear-gradient(135deg, var(--bg-2), var(--bg-3));
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    transition: all .3s ease;
+  }
+  .compare-col:hover {
+    transform: translateY(-4px);
+  }
+  .compare-col.ours {
+    border-color: var(--border-strong);
+    background: linear-gradient(135deg, rgba(34,211,238,0.08), var(--bg-2));
+    box-shadow: 0 0 40px var(--cyan-glow);
+  }
+  .compare-col h3 { margin-bottom: 28px; font-size: 28px; }
+  .compare-list {
+    list-style: none;
+    color: var(--muted);
+  }
+  .compare-list li {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 16px;
+    transition: color .2s ease;
+  }
+  .compare-col.ours .compare-list li {
+    color: var(--text);
+  }
+  .compare-list li:last-child { border: 0; }
+  .compare-tag {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-top: 28px;
+  }
+  .tag-them { 
+    background: rgba(148,163,184,0.1);
+    color: var(--muted); 
+    border: 1px solid var(--border);
+  }
+  .tag-us { 
+    background: linear-gradient(135deg, var(--cyan), var(--blue));
+    color: var(--bg);
+    box-shadow: 0 4px 16px rgba(34,211,238,0.3);
+  }
+
+  /* PRICING */
+  .pricing {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 28px;
+    margin-top: 80px;
+  }
+  .price {
+    padding: 44px 36px;
+    background: linear-gradient(135deg, var(--bg-2), var(--bg-3));
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    transition: all .3s ease;
+  }
+  .price:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-strong);
+  }
+  .price.featured {
+    border-color: var(--border-strong);
+    background: linear-gradient(135deg, rgba(34,211,238,0.1), var(--bg-2));
+    transform: scale(1.03);
+    box-shadow: var(--shadow), 0 0 50px var(--cyan-glow);
+  }
+  .price.featured:hover {
+    transform: scale(1.03) translateY(-4px);
+  }
+  .price h3 { font-size: 24px; }
+  .price .amount {
+    font-size: 52px;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--cyan), var(--blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin: 24px 0 8px;
+  }
+  .price .amount small {
+    font-size: 18px;
+    color: var(--muted);
+    font-weight: 500;
+    -webkit-text-fill-color: var(--muted);
+  }
+  .price .renew {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 24px;
+  }
+  .price ul {
+    list-style: none;
+    color: var(--muted);
+    font-size: 15px;
+    margin: 24px 0 32px;
+    flex-grow: 1;
+  }
+  .price ul li {
+    padding: 10px 0;
+    padding-left: 28px;
+    position: relative;
+  }
+  .price ul li::before {
+    content: '✓';
+    color: var(--cyan);
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+    font-size: 18px;
+  }
+  .fine-print {
+    color: var(--muted-2);
+    font-size: 14px;
+    margin-top: 32px;
+    text-align: center;
+  }
+
+  /* FAQ */
+  .faq {
+    margin-top: 80px;
+    max-width: 800px;
+  }
+  .faq-item {
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border);
+    transition: all .3s ease;
+  }
+  .faq-item:hover {
+    padding-left: 8px;
+  }
+  .faq-q {
+    font-weight: 600;
+    font-size: 18px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: color .2s ease;
+  }
+  .faq-q:hover {
+    color: var(--cyan);
+  }
+  .faq-q::after {
+    content: '+';
+    color: var(--cyan);
+    font-size: 28px;
+    font-weight: 300;
+    transition: transform .3s ease;
+  }
+  .faq-item.open .faq-q::after { transform: rotate(45deg); }
+  .faq-a {
+    color: var(--muted);
+    font-size: 16px;
+    max-height: 0;
+    overflow: hidden;
+    transition: all .4s cubic-bezier(0.4, 0, 0.2, 1);
+    line-height: 1.7;
+  }
+  .faq-item.open .faq-a {
+    max-height: 300px;
+    padding-top: 12px;
+  }
+
+  /* PORTFOLIO */
+  .portfolio {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 28px;
+    margin-top: 80px;
+  }
+  .project {
+    padding: 36px;
+    background: linear-gradient(135deg, var(--bg-2), var(--bg-3));
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: all .3s ease;
+  }
+  .project:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-6px);
+    box-shadow: var(--shadow);
+  }
+  .project .kind {
+    font-size: 13px;
+    color: var(--cyan);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+  .project h3 { font-size: 20px; }
+  .project p { color: var(--muted); font-size: 15px; margin-top: 12px; }
+
+  /* CONTACT */
+  .contact {
+    text-align: center;
+    padding: 180px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 1000px; height: 600px;
+    background: radial-gradient(circle, rgba(34,211,238,0.1), transparent 60%);
+    pointer-events: none;
+  }
+  .contact .lead {
+    margin: 32px auto 48px;
+    max-width: 600px;
+  }
+  .contact-actions {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 48px 0;
+    color: var(--muted-2);
+    font-size: 15px;
+  }
+  .foot-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .foot-links {
+    display: flex;
+    gap: 24px;
+  }
+  .foot-links a {
+    transition: color .2s ease;
+  }
+  .foot-links a:hover { color: var(--cyan); }
+
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    .hero { padding: 180px 0 120px; }
+    h1 { font-size: clamp(36px, 10vw, 64px); }
+    h2 { font-size: clamp(28px, 7vw, 48px); }
+    .btn { padding: 16px 28px; font-size: 15px; }
+  }
 </style>
 </head>
 <body>
-<header class="navwrap"><div class="container nav"><a class="brand" href="/" aria-label="NevaWebDesign ana sayfa"><img class="brand-logo" src="/neva-yeni-logo.png" alt="" width="44" height="44"><span>NEVA<b>WEBDESIGN</b></span></a><nav class="navlinks" aria-label="Ana menü"><a href="#hizmetler">Hizmetler</a><a href="#projeler">Projeler</a><a href="#fiyatlar">Fiyatlarımız</a><a href="/sistemler/">İşletme Sistemleri</a><a href="#hakkimizda">Hakkımızda</a><a href="#teklif">İletişim</a></nav><a class="btn primary navcta" href="#teklif">Proje Konuşalım ↗</a><button class="menubtn" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Menüyü aç">☰</button></div><nav class="mobilemenu" id="mobileMenu" aria-label="Mobil menü"><a href="#hizmetler">Hizmetler</a><a href="#projeler">Projeler</a><a href="/sistemler/">İşletme Sistemleri</a><a href="#hakkimizda">Hakkımızda</a><a href="#teklif">İletişim</a></nav></header>
-<main>
-<div class="hero"><div class="container hero-grid"><div><div class="eyebrow">Dijital tasarım & yazılım stüdyosu</div><h1>İyi fikirler, <em>güçlü dijital</em> deneyimler.</h1><p class="lead">Markanızı öne çıkaran modern web siteleri, işletmenizi kolaylaştıran özel yazılımlar ve büyümenize eşlik eden dijital çözümler geliştiriyoruz.</p><div class="actions"><a class="btn primary" href="#projeler">Projelerimizi Keşfet ↗</a><a class="btn secondary" href="#teklif">Teklif Al</a></div><div class="micro"><span>Modern tasarım</span><span>Mobil uyum</span><span>İşletmeye özel çözümler</span></div></div><div class="visual" aria-label="NevaWebDesign hizmetlerini temsil eden tasarım paneli"><div class="dashboard"><div class="dashbar"><strong>NEVA / STUDIO</strong><span>● &nbsp; Digital experience</span></div><div class="dashbody"><h3>Dijital dünyada<br>fark yaratın.</h3><p>Web tasarım, yazılım ve yaratıcı dijital çözümler.</p><div class="dashcards"><div class="dashcard"><small>01 / Design</small><strong>Web</strong></div><div class="dashcard"><small>02 / Build</small><strong>Software</strong></div><div class="dashcard"><small>03 / Grow</small><strong>Digital</strong></div><div class="dashcard"><small>04 / Care</small><strong>Support</strong></div></div><div class="dashline"></div></div></div><div class="floating">✦ Tasarım + Teknoloji</div></div></div></div>
-<section id="hizmetler" class="light"><div class="container"><div class="sectionhead"><div><div class="eyebrow">Neler yapıyoruz?</div><h2>İhtiyacınıza özel<br>dijital çözümler.</h2></div><p class="muted">Hazır kalıplara sıkışmayan, markanızın hedeflerine göre şekillenen dijital ürünler tasarlıyor ve geliştiriyoruz.</p></div><div class="grid3"><article class="service"><div class="service-icon">◈</div><h3>Kurumsal Web Tasarım</h3><p>Markanızı profesyonel gösteren, hızlı, şık ve mobil uyumlu web siteleri.</p></article><article class="service"><div class="service-icon">▣</div><h3>E-Ticaret Çözümleri</h3><p>Ürünlerinizi çevrimiçi sergilemeniz ve satış süreçlerinizi yönetmeniz için çözümler.</p></article><article class="service"><div class="service-icon">⌘</div><h3>Özel Yazılım</h3><p>İşletmenize göre geliştirilen yönetim panelleri, rezervasyon ve operasyon sistemleri.</p></article><article class="service"><div class="service-icon">✦</div><h3>Restoran Sistemleri</h3><p>QR menü, online sipariş ve restoran operasyonlarına yönelik dijital araçlar.</p></article><article class="service"><div class="service-icon">↗</div><h3>SEO & Performans</h3><p>Teknik altyapı, sayfa hızı ve arama motoru görünürlüğüne odaklı iyileştirmeler.</p></article><article class="service"><div class="service-icon">◎</div><h3>Bakım & Destek</h3><p>Yayındaki projeleriniz için ihtiyaçlarınıza göre bakım, güncelleme ve teknik destek.</p></article></div></div></section>
 
-<section id="fiyatlar" class="light pricing-section"><div class="container"><div class="pricing-head"><div class="eyebrow">Şeffaf fiyatlandırma</div><h2>İşletmenize uygun,<br><span style="color:var(--purple)">ulaşılabilir çözümler.</span></h2><p>İhtiyacınıza göre başlangıç paketlerimizi inceleyin. Projenizin kapsamına göre size özel teklif hazırlayalım.</p></div><div class="pricing-grid"><article class="price-card"><span class="price-tag">Ekonomik başlangıç</span><h3>Mini Web</h3><div class="price-value">2.490 TL <small>başlangıç</small></div><p>Küçük işletmeler için tek sayfalık dijital vitrin.</p><ul><li>Tek sayfa, en fazla 4 bölüm</li><li>Mobil uyumlu tasarım</li><li>WhatsApp iletişim butonu</li><li>Temel SEO ayarları</li><li>1 revizyon turu</li></ul><a class="price-action" href="#teklif" data-service="Kurumsal Web Sitesi">Teklif Al ↗</a></article><article class="price-card featured"><span class="price-tag">En çok önerdiğimiz</span><h3>Kurumsal Web</h3><div class="price-value">4.490 TL <small>başlangıç</small></div><p>Markasını profesyonel biçimde tanıtmak isteyen işletmelere.</p><ul><li>4 sayfaya kadar web sitesi</li><li>Mobil uyumlu kurumsal tasarım</li><li>İletişim formu ve WhatsApp</li><li>Temel SEO ve yayın desteği</li><li>2 revizyon turu</li></ul><a class="price-action" href="#teklif" data-service="Kurumsal Web Sitesi">Teklif Al ↗</a></article><article class="price-card"><span class="price-tag">Daha kapsamlı</span><h3>Profesyonel Web</h3><div class="price-value">6.990 TL <small>başlangıç</small></div><p>Daha fazla içerik ve tasarım isteyen markalara.</p><ul><li>6 sayfaya kadar web sitesi</li><li>Gelişmiş galeri ve bölümler</li><li>Mobil uyumlu özel düzen</li><li>Temel SEO ve yayın desteği</li><li>2 revizyon turu</li></ul><a class="price-action" href="#teklif" data-service="Kurumsal Web Sitesi">Teklif Al ↗</a></article></div><div class="price-extras"><div class="price-extra"><b>QR Menü</b><strong>1.490 TL'den</strong></div><div class="price-extra"><b>E-Ticaret Katalog Sitesi</b><strong>4.990 TL'den</strong></div><div class="price-extra"><b>Online Ödemeli E-Ticaret</b><strong>9.990 TL'den</strong></div><div class="price-extra"><b>Basit Randevu Sistemi</b><strong>7.990 TL'den</strong></div><div class="price-extra"><b>Özel Yazılım</b><strong>12.990 TL'den</strong></div><div class="price-extra"><b>Web Sitesi Bakım</b><strong>490 TL/ay'dan</strong></div></div><p class="price-disclaimer">Fiyatlar standart başlangıç kapsamları içindir; nihai tutar proje ihtiyaçlarına göre tekliflendirilir. Alan adı, barındırma, ücretli üçüncü taraf servisleri ve uygulanacak vergiler ayrıca değerlendirilir. Ek entegrasyonlar, yönetim panelleri ve kapsam dışı özellikler ayrıca fiyatlandırılır.</p></div></section>
-<section id="projeler"><div class="container"><div class="sectionhead"><div><div class="eyebrow">Seçili çalışmalar</div><h2>Fikirden ekrana,<br>işe yarayan projeler.</h2></div><p class="muted">Ürünlerimizi ve portföyümüzde yer alan web projelerini inceleyin.</p></div><div class="workgrid"><article class="work"><div class="work-cover berber"><div class="window"><b>NevaOS</b><div style="font-size:12px;color:#d1c0e3;margin-top:8px">21 sektör için yazılım panelleri</div><div class="rows"><i></i><i></i><i></i></div></div></div><div class="work-body"><span class="pill">Yazılım ürünü</span><h3>NevaOS — İşletme Sistemleri</h3><p>21 sektöre özel randevu, rezervasyon, ders ve işletme yönetim panelleri.</p><a href="/sistemler/">Sistemleri İncele ↗</a></div></article><article class="work"><div class="work-cover cadde"><img src="caddelogo.png" alt="Cadde Burger & Hot Dog logosu" loading="lazy"></div><div class="work-body"><span class="pill">Web projesi</span><h3>Cadde Burger & Hot Dog</h3><p>Yiyecek-içecek sektörüne yönelik dijital marka ve sipariş deneyimi.</p><a href="https://caddehotdogburger.com.tr" target="_blank" rel="noopener noreferrer">Siteyi Gör ↗</a></div></article><article class="work"><div class="work-cover academy"><img src="iconbeyaz.png" alt="MYB Akademi proje görseli" loading="lazy"></div><div class="work-body"><span class="pill">Portföy</span><h3>MYB Akademi</h3><p>Portföyümüzde yer alan eğitim odaklı web projesi.</p><a href="https://mybakademi.com" target="_blank" rel="noopener noreferrer">Siteyi Gör ↗</a></div></article><article class="work"><div class="work-cover garden"><img src="hayallogo.png" alt="Hayal Garden logosu" loading="lazy"></div><div class="work-body"><span class="pill">Portföy</span><h3>Hayal Garden</h3><p>Portföyümüzde yer alan marka web projesi.</p><a href="https://hayalgarden.com" target="_blank" rel="noopener noreferrer">Siteyi Gör ↗</a></div></article></div></div></section>
-<section class="light" id="surec"><div class="container"><div class="eyebrow">Çalışma sürecimiz</div><h2>Basit, açık, birlikte.</h2><div class="steps"><div class="step"><b>01 / Keşif</b><h3>İhtiyacınızı dinliyoruz.</h3><p>İşinizi, hedef kitlenizi ve projeden beklentilerinizi birlikte netleştiriyoruz.</p></div><div class="step"><b>02 / Tasarım & Geliştirme</b><h3>Fikri hayata geçiriyoruz.</h3><p>Size uygun görsel dili ve teknik çözümü oluşturup proje üzerinde çalışıyoruz.</p></div><div class="step"><b>03 / Yayın & Destek</b><h3>Birlikte yayına alıyoruz.</h3><p>Kontrolleri tamamlayıp projeyi yayına hazırlıyor, destek kapsamını belirliyoruz.</p></div></div></div></section>
-<section id="hakkimizda"><div class="container aboutgrid"><div><div class="eyebrow">NevaWebDesign hakkında</div><h2>Güzel görünmek yetmez. <span style="color:var(--purple)">İşe de yaramalı.</span></h2><p class="lead">NevaWebDesign olarak tasarımı ve yazılımı tek bir amaç için bir araya getiriyoruz: işletmelerin dijital dünyada daha iyi görünmesini ve daha verimli çalışmasını sağlamak.</p><ul class="checklist"><li>Markanıza özel tasarım yaklaşımı</li><li>Mobil cihazlara uygun kullanıcı deneyimi</li><li>İhtiyaca göre geliştirilen işlevsel sistemler</li><li>Türkiye genelinde uzaktan proje iletişimi</li></ul></div><div class="aboutpanel"><div class="eyebrow" style="color:#c9aaff">Dijital partneriniz</div><h3>Bir web sitesinden fazlasını düşünün.</h3><p>Kurumsal vitrinlerden işletme yönetim panellerine kadar, farklı ihtiyaçları tek bir dijital çatı altında ele alıyoruz.</p><div class="abouttags"><span>Web Design</span><span>Custom Software</span><span>E-Commerce</span><span>Business Systems</span><span>UI / UX</span></div></div></div></section>
+<nav id="navbar">
+  <div class="container nav-inner">
+    <a href="#top" class="brand">
+      <svg class="brand-mark" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <rect width="100" height="100" rx="20" fill="#0B1220" stroke="#22D3EE" stroke-width="2"/>
+        <path d="M30 75 L30 25 L50 55 L50 25 M55 25 L55 75 L75 45 L75 75" stroke="#22D3EE" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <circle cx="30" cy="25" r="4" fill="#2E7CF6"/>
+        <circle cx="75" cy="75" r="4" fill="#2E7CF6"/>
+      </svg>
+      NEVA
+    </a>
+    <div class="nav-links">
+      <a href="#sistemler">Sistemler</a>
+      <a href="#nasil">Nasıl çalışır</a>
+      <a href="#fiyat">Fiyat</a>
+      <a href="#sss">SSS</a>
+      <a href="#iletisim">İletişim</a>
+    </div>
+    <a href="https://wa.me/905436091818?text=DEMO" target="_blank" class="btn btn-primary">Demo</a>
+  </div>
+</nav>
 
-<section id="teklif" class="light quote-section"><div class="container quote-layout"><div class="quote-intro"><div class="eyebrow">Ücretsiz ön görüşme</div><h2>Projenizi anlatın, <span style="color:#8c32ec">birlikte planlayalım.</span></h2><p>İhtiyacınızı kısaca paylaşın. Bilgilerinizle hazırlanmış teklif talebini WhatsApp üzerinden bize kolayca iletin.</p><div class="quote-points"><span>İşletmenize özel değerlendirme</span><span>İhtiyaca göre çözüm ve fiyatlandırma</span><span>Doğrudan WhatsApp iletişimi</span></div></div><form id="quoteForm" class="quote-form"><h3>Teklif talep formu</h3><p class="quote-hint">* işaretli alanlar zorunludur.</p><div class="quote-fields"><div class="quote-field"><label for="qname">Adınız soyadınız *</label><input id="qname" name="name" autocomplete="name" required maxlength="100" placeholder="Adınız Soyadınız"></div><div class="quote-field"><label for="qbusiness">İşletme / marka adı</label><input id="qbusiness" name="business" maxlength="120" placeholder="İşletme adı"></div><div class="quote-field"><label for="qphone">Telefon numaranız *</label><input id="qphone" name="phone" type="tel" autocomplete="tel" required maxlength="30" placeholder="05xx xxx xx xx"></div><div class="quote-field"><label for="qservice">İlgilendiğiniz hizmet *</label><select id="qservice" name="service" required><option value="">Hizmet seçin</option><option>Kurumsal Web Sitesi</option><option>E-Ticaret Sitesi</option><option>Özel Yazılım / Yönetim Paneli</option><option>Bakım ve Teknik Destek</option><option>Diğer</option></select></div><div class="quote-field full"><label for="qbudget">Tahmini bütçeniz (isteğe bağlı)</label><select id="qbudget" name="budget"><option value="">Henüz belirlemedim</option><option>5.000 TL altı</option><option>5.000 – 10.000 TL</option><option>10.000 – 25.000 TL</option><option>25.000 – 50.000 TL</option><option>50.000 TL üzeri</option></select></div><div class="quote-field full"><label for="qdetails">Proje detayları *</label><textarea id="qdetails" name="details" required maxlength="2500" placeholder="Nasıl bir web sitesi veya yazılım istiyorsunuz? Beklentilerinizi kısaca anlatın."></textarea></div></div><button class="quote-submit" type="submit">WhatsApp'tan Teklif Talebi Gönder ↗</button><p class="quote-note">Talebiniz güvenli şekilde kaydedilmeye çalışılır ve ardından WhatsApp üzerinden mesaj gönderebilirsiniz.</p></form></div></section>
-<section id="iletisim" class="light"><div class="container"><div class="contactbox"><div><div class="eyebrow" style="color:#c9aaff">Birlikte üretelim</div><h2>Projeniz varsa, konuşacak çok şeyimiz var.</h2><p>Yeni bir web sitesi, özel yazılım veya dijital dönüşüm fikriniz için bizimle iletişime geçin.</p></div><a class="btn" href="https://wa.me/905436091818?text=Merhaba%20NevaWebDesign%2C%20projem%20i%C3%A7in%20teklif%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">WhatsApp'tan Yaz ↗</a></div></div></section>
-</main><footer><div class="container foot"><div>© 2026 NevaWebDesign. Tüm hakları saklıdır.</div><div class="footlinks"><a href="#hizmetler">Hizmetler</a><a href="#projeler">Projeler</a><a href="/sistemler/">İşletme Sistemleri</a><a href="https://www.instagram.com/nevawebdesigncomtr/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></div></div></footer>
-<script>const toggle=document.getElementById('menuToggle'),menu=document.getElementById('mobileMenu');toggle.addEventListener('click',()=>{const open=menu.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Menüyü kapat':'Menüyü aç');toggle.textContent=open?'✕':'☰'});menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.textContent='☰'}));</script>
+<section class="hero" id="top">
+  <div class="container">
+    <span class="eyebrow" data-aos="fade-up">NEVA · İşletme sistemleri</span>
+    <h1 data-aos="fade-up" data-aos-delay="100">
+      <span>Dağınık işleri</span>
+      <span><span class="accent">tek akışa</span> bağlıyoruz.</span>
+    </h1>
+    <p class="lead" data-aos="fade-up" data-aos-delay="200">NEVA, işletmenin mesajını, randevusunu, siparişini ve raporunu tek sistemde toplayan çalışan yazılımlar kurar. Kurarız, işletiriz, raporlarız.</p>
+    <div class="hero-ctas" data-aos="fade-up" data-aos-delay="300">
+      <a href="https://wa.me/905436091818?text=DEMO" target="_blank" class="btn btn-primary">Demo için yaz</a>
+      <a href="#sistemler" class="btn btn-ghost">Sistemleri incele</a>
+    </div>
+  </div>
+</section>
 
-<script>(function(){const form=document.getElementById('quoteForm');if(!form)return;form.addEventListener('submit',async function(e){e.preventDefault();if(!form.reportValidity())return;const get=id=>document.getElementById(id).value.trim();const payload={name:get('qname'),business_name:get('qbusiness'),phone:get('qphone'),service:get('qservice'),budget:get('qbudget'),details:get('qdetails'),website:''};const lines=['Merhaba NevaWebDesign, web sitenizden teklif talebinde bulunuyorum.','','Ad Soyad: '+payload.name,'İşletme / Marka: '+(payload.business_name||'Belirtilmedi'),'Telefon: '+payload.phone,'Hizmet: '+payload.service,'Tahmini Bütçe: '+(payload.budget||'Henüz belirlenmedi'),'','Proje Detayları:',payload.details];const wa='https://wa.me/905436091818?text='+encodeURIComponent(lines.join('\n'));const button=form.querySelector('[type=submit]');button.disabled=true;let saved=false;try{const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),8000);try{const res=await fetch('https://lmnqgeyezvhzoizakohx.supabase.co/functions/v1/intake-lead',{method:'POST',headers:{'content-type':'application/json','apikey':'sb_publishable_SzDYjniSgRbH6ZLZy71mjw_Pmc41UYk'},body:JSON.stringify(payload),signal:controller.signal});saved=res.ok;}finally{clearTimeout(timer);}}catch(err){console.warn('Talep kaydı tamamlanamadı');}button.disabled=false;const note=form.querySelector('.quote-note');if(note)note.textContent=saved?'Talebiniz kaydedildi. WhatsApp üzerinden de mesaj gönderebilirsiniz.':'Talep otomatik kaydedilemedi. Lütfen WhatsApp üzerinden mesajınızı gönderin.';window.location.href=wa;});})();</script>
-<script>document.querySelectorAll('.price-action[data-service]').forEach(function(a){a.addEventListener('click',function(){var select=document.getElementById('qservice');if(select)select.value=a.dataset.service;});});</script></body></html>
+<section id="sistemler">
+  <div class="container">
+    <span class="eyebrow" data-aos="fade-up">Ürün ailesi</span>
+    <h2 data-aos="fade-up" data-aos-delay="100">Tek çatı, <span class="accent">sırayla gelen sistemler.</span></h2>
+    <p class="lead" data-aos="fade-up" data-aos-delay="200">21 sektöre hazır demo paneli, canlı çalışan ilk ürün, yolda iki sistem. Hepsi aynı altyapıda.</p>
+    <div class="products">
+      <div class="product" data-aos="fade-up" data-aos-delay="100">
+        <h3>NEVA <span class="accent">Randevu</span></h3>
+        <p>Salon WhatsApp asistanı. Mesaj gelir, saat önerilir, randevu takvime düşer, hatırlatma gider.</p>
+        <span class="badge badge-live">PİLOT AÇIK</span>
+      </div>
+      <div class="product" data-aos="fade-up" data-aos-delay="200">
+        <h3>NEVA <span class="accent">Sıra</span></h3>
+        <p>Servis, iş emri ve plaka takibi. Müşteri yazar, teknisyene düşer, müşteriye haber gider.</p>
+        <span class="badge badge-soon">YOLDA</span>
+      </div>
+      <div class="product" data-aos="fade-up" data-aos-delay="300">
+        <h3>NEVA <span class="accent">Panel</span></h3>
+        <p>KOBİ sipariş-stok-rapor tek panelde. Elle yapılan işi otomatikleştir.</p>
+        <span class="badge badge-soon">YOLDA</span>
+      </div>
+    </div>
+    <div style="margin-top:48px;" data-aos="fade-up" data-aos-delay="400">
+      <a href="https://www.nevawebdesign.com.tr/sistemler" class="btn btn-ghost">21 sektör demo panelini dene</a>
+    </div>
+  </div>
+</section>
+
+<section id="nasil" style="background: var(--bg-2);">
+  <div class="container">
+    <span class="eyebrow" data-aos="fade-up">Süreç</span>
+    <h2 data-aos="fade-up" data-aos-delay="100">Nasıl <span class="accent">çalışır?</span></h2>
+    <p class="lead" data-aos="fade-up" data-aos-delay="200">Üç adım. Gerisi bizde.</p>
+    <div class="steps">
+      <div class="step" data-aos="fade-up" data-aos-delay="100">
+        <div class="step-num">01</div>
+        <h3>Kur</h3>
+        <p>Hizmet listesi + çalışma saatlerini birlikte tanımlıyoruz. 30 dakikada sistem hazır.</p>
+      </div>
+      <div class="step" data-aos="fade-up" data-aos-delay="200">
+        <div class="step-num">02</div>
+        <h3>Çalışsın</h3>
+        <p>Mesaj gelir, anında cevap verilir, randevu takvime düşer, hatırlatma otomatik gider.</p>
+      </div>
+      <div class="step" data-aos="fade-up" data-aos-delay="300">
+        <div class="step-num">03</div>
+        <h3>Raporla</h3>
+        <p>Gelen mesaj, cevap süresi, randevu sayısı, gelmeyen oranı — ay sonunda tek sayfa rapor.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fark">
+  <div class="container">
+    <span class="eyebrow" data-aos="fade-up">Fark</span>
+    <h2 data-aos="fade-up" data-aos-delay="100">Yazılım mı, <span class="accent">sistem mi?</span></h2>
+    <p class="lead" data-aos="fade-up" data-aos-delay="200">Hazır yazılım güzel; ama salon sahibi yazılımcı değil. NEVA anahtar teslim.</p>
+    <div class="compare">
+      <div class="compare-col" data-aos="fade-right" data-aos-delay="100">
+        <h3>Yazılım <span class="accent">almak</span></h3>
+        <ul class="compare-list">
+          <li>Sen kurarsın</li>
+          <li>Sen ayarlarsın</li>
+          <li>Sen takip edersin</li>
+          <li>Sen rapor çıkarırsın</li>
+        </ul>
+        <span class="compare-tag tag-them">SENDE</span>
+      </div>
+      <div class="compare-col ours" data-aos="fade-left" data-aos-delay="200">
+        <h3>Sistem <span class="accent">kurdurmak</span></h3>
+        <ul class="compare-list">
+          <li>Kurulum bizden</li>
+          <li>İşletme bizden</li>
+          <li>Takip bizden</li>
+          <li>Rapor bizden</li>
+        </ul>
+        <span class="compare-tag tag-us">BİZDE</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fiyat" style="background: var(--bg-2);">
+  <div class="container">
+    <span class="eyebrow" data-aos="fade-up">Fiyat</span>
+    <h2 data-aos="fade-up" data-aos-delay="100">Ulaşılabilir <span class="accent">çözümler.</span></h2>
+    <p class="lead" data-aos="fade-up" data-aos-delay="200">İşletmenin ölçeğine göre iki model. Özel ihtiyaçlar için teklife özel teklif.</p>
+    <div class="pricing">
+      <div class="price featured" data-aos="fade-up" data-aos-delay="100">
+        <h3>NEVA Randevu <span class="accent">· Kur & İşlet</span></h3>
+        <div class="amount">1.500 TL<small>/ay</small></div>
+        <p class="renew">2 hafta pilot 1.500 TL · değmezse devam yok</p>
+        <ul>
+          <li>Kurulum + işletme + sonuç raporu</li>
+          <li>Salonun kendi WhatsApp numarasından</li>
+          <li>Otomatik hatırlatma (24s, 2s, 15dk)</li>
+          <li>Google Takvim senkronu</li>
+          <li>Her cevap kontrolümüzden geçer</li>
+        </ul>
+        <a href="https://wa.me/905436091818?text=DEMO" target="_blank" class="btn btn-primary">Pilot için yaz</a>
+      </div>
+      <div class="price" data-aos="fade-up" data-aos-delay="200">
+        <h3>NEVA Randevu Panel <span class="accent">· Kendin kullan</span></h3>
+        <div class="amount">400 TL<small>/ay</small></div>
+        <p class="renew">Abonelik, istemediğin ay ödeme</p>
+        <ul>
+          <li>Randevu paneli + takvim + rapor</li>
+          <li>Kurulum bizden</li>
+          <li>İşletme ve takip sizden</li>
+        </ul>
+        <a href="https://wa.me/905436091818?text=DEMO" target="_blank" class="btn btn-ghost">Sor</a>
+      </div>
+      <div class="price" data-aos="fade-up" data-aos-delay="300">
+        <h3>Özel <span class="accent">yazılım</span></h3>
+        <div class="amount">Teklif<small> özel</small></div>
+        <p class="renew">Web · E-ticaret · Yönetim sistemi</p>
+        <ul>
+          <li>İşletmeye özel kapsam</li>
+          <li>Mobil uyumlu tasarım</li>
+          <li>Yayın + destek</li>
+        </ul>
+        <a href="https://wa.me/905436091818?text=DEMO" target="_blank" class="btn btn-ghost">Teklif al</a>
+      </div>
+    </div>
+    <p class="fine-print" data-aos="fade-up">Fiyatlar başlangıç kapsamıdır. Alan adı, barındırma ve vergiler ayrıca değerlendirilir.</p>
+  </div>
+</section>
+
+<section id="sss">
+  <div class="container">
+    <span class="eyebrow" data-aos="fade-up">Sık sorulanlar</span>
+    <h2 data-aos="fade-up" data-aos-delay="100">Sık <span class="accent">sorulanlar.</span></h2>
+    <div class="faq">
+      <div class="faq-item" data-aos="fade-up" data-aos-delay="100">
+        <div class="faq-q">Kendi numaram mı?</div>
+        <div class="faq-a">Evet. Müşterilerin alıştığı numara kullanılır. QR veya eşleştirme koduyla bağlanır, siz hiçbir şey kurmazsınız.</div>
+      </div>
+      <div class="faq-item" data-aos="fade-up" data-aos-delay="150">
+        <div class="faq-q">Bot mu konuşur?</div>
+        <div class="faq-a">İlk 2 hafta her cevap bizim kontrolümüzden geçer. Sistemi salonunuza birlikte eğitiriz. Sonra isterseniz tamamen otomatiğe geçer.</div>
+      </div>
+      <div class="faq-item" data-aos="fade-up" data-aos-delay="200">
+        <div class="faq-q">Verilerim nerede?</div>
+        <div class="faq-a">Salonun kendi takviminde ve panelinde. Üçüncü taraf pazaryerine aktarılmaz.</div>
+      </div>
+      <div class="faq-item" data-aos="fade-up" data-aos-delay="250">
+        <div class="faq-q">İşe yaramazsa?</div>
+        <div class="faq-a">Pilot sonunda rapor: kaç mesaj, kaç randevu, kaç gelmeyen. Değmezse devam yok. Abonelik kendiliğinden yenilenmez.</div>
+      </div>
+      <div class="faq-item" data-aos="fade-up" data-aos-delay="300">
+        <div class="faq-q">Müşteri uygulama indirmek zorunda mı?</div>
+        <div class="faq-a">Hayır. Müşteriler zaten kullandıkları WhatsApp'tan yazar. Ekstra uygulama yok, ekstra link yok.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="portfoy" style="background: var(--bg-2);">
+  <div class="container">
+    <span class="eyebrow" data-aos="fade-up">Portföy</span>
+    <h2 data-aos="fade-up" data-aos-delay="100">Fikirden ekrana, <span class="accent">işe yarayan projeler.</span></h2>
+    <div class="portfolio">
+      <a class="project" href="#" data-aos="fade-up" data-aos-delay="100">
+        <div class="kind">Web projesi</div>
+        <h3>Cadde Burger & Hot Dog</h3>
+        <p>Yiyecek-içecek sektörüne yönelik dijital marka ve sipariş deneyimi.</p>
+      </a>
+      <a class="project" href="#" data-aos="fade-up" data-aos-delay="200">
+        <div class="kind">Portföy</div>
+        <h3>MYB Akademi</h3>
+        <p>Eğitim odaklı web projesi.</p>
+      </a>
+      <a class="project" href="#" data-aos="fade-up" data-aos-delay="300">
+        <div class="kind">Portföy</div>
+        <h3>Hayal Garden</h3>
+        <p>Marka web projesi.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="iletisim">
+  <div class="container">
+    <span class="eyebrow" data-aos="fade-up">İletişim</span>
+    <h2 data-aos="fade-up" data-aos-delay="100">Projeni anlat, <span class="accent">birlikte kuralım.</span></h2>
+    <p class="lead" data-aos="fade-up" data-aos-delay="200">İşletmene özel sistem için kısaca anlat. WhatsApp'tan teklif ve örnek akış hazırlayalım.</p>
+    <div class="contact-actions" data-aos="fade-up" data-aos-delay="300">
+      <a href="https://wa.me/905436091818?text=DEMO" target="_blank" class="btn btn-primary">WhatsApp'tan yaz</a>
+      <a href="https://www.instagram.com/nevasystem/" target="_blank" class="btn btn-ghost">Instagram: @nevasystem</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container foot-inner">
+    <div>© 2026 NEVA · İşletme sistemleri stüdyosu</div>
+    <div class="foot-links">
+      <a href="https://www.instagram.com/nevasystem/" target="_blank">Instagram</a>
+      <a href="https://wa.me/905436091818?text=DEMO" target="_blank">WhatsApp</a>
+      <a href="https://www.nevawebdesign.com.tr/sistemler">Demo paneller</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  // Initialize AOS
+  AOS.init({
+    duration: 800,
+    easing: 'ease-out-cubic',
+    once: true,
+    offset: 100
+  });
+
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.querySelector('.faq-q').addEventListener('click', () => {
+      item.classList.toggle('open');
+    });
+  });
+</script>
+
+</body>
+</html>
