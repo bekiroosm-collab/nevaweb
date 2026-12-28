@@ -1,881 +1,1182 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="NEVA — işletmelere çalışan yazılım ve otomasyon sistemleri kurar. Kurarız, işletiriz, raporlarız.">
-<title>NEVA — İşletme Sistemleri</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-<style>
-  :root {
-    --bg: #0B1220;
-    --bg-2: #0E1828;
-    --bg-3: #111F33;
-    --blue: #2E7CF6;
-    --cyan: #22D3EE;
-    --cyan-glow: rgba(34, 211, 238, 0.15);
-    --text: #FFFFFF;
-    --muted: #94A3B8;
-    --muted-2: #64748B;
-    --border: rgba(46,124,246,0.2);
-    --border-strong: rgba(34,211,238,0.5);
-    --radius: 24px;
-    --shadow: 0 20px 60px rgba(0,0,0,0.3);
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-weight: 400;
-    line-height: 1.6;
-    overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: inherit; text-decoration: none; }
-  img { max-width: 100%; display: block; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEVA — İşletme Sistemleri Stüdyosu</title>
+    <meta name="description" content="NEVA, işletmenin mesajını, randevusunu, siparişini ve raporunu tek sistemde toplayan çalışan yazılımlar kurar.">
 
-  .container {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 0 40px;
-  }
-  @media (max-width: 768px) {
-    .container { padding: 0 20px; }
-  }
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  section {
-    padding: 160px 0;
-    position: relative;
-  }
-  @media (max-width: 768px) {
-    section { padding: 100px 0; }
-  }
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        neva: {
+                            bg: '#0B1220',
+                            card: '#0F172A',
+                            blue: '#2E7CF6',
+                            cyan: '#22D3EE',
+                            text: '#F8FAFC',
+                            muted: '#94A3B8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
 
-  .eyebrow {
-    color: var(--cyan);
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    margin-bottom: 24px;
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .eyebrow::before {
-    content: '';
-    width: 32px;
-    height: 2px;
-    background: var(--cyan);
-    box-shadow: 0 0 10px var(--cyan);
-  }
+    <style>
+        :root {
+            --bg: #0B1220;
+            --blue: #2E7CF6;
+            --cyan: #22D3EE;
+        }
 
-  h1, h2, h3 {
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.05;
-  }
-  h1 { font-size: clamp(48px, 8vw, 96px); }
-  h2 { font-size: clamp(36px, 6vw, 72px); margin-bottom: 24px; }
-  h3 { font-size: clamp(22px, 3.5vw, 32px); margin-bottom: 16px; }
-  .accent { color: var(--cyan); }
-  .lead {
-    color: var(--muted);
-    font-size: clamp(17px, 2.2vw, 20px);
-    max-width: 680px;
-    line-height: 1.7;
-  }
+        body {
+            background-color: #0B1220;
+            color: #F8FAFC;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
 
-  /* BUTTONS */
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    padding: 18px 32px;
-    border-radius: 14px;
-    font-weight: 600;
-    font-size: 16px;
-    transition: all .3s cubic-bezier(0.4, 0, 0.2, 1);
-    cursor: pointer;
-    border: 1px solid transparent;
-    position: relative;
-    overflow: hidden;
-  }
-  .btn::after {
-    content: '→';
-    transition: transform .3s ease;
-  }
-  .btn:hover::after {
-    transform: translateX(4px);
-  }
-  .btn-primary {
-    background: linear-gradient(135deg, var(--cyan), var(--blue));
-    color: var(--bg);
-    box-shadow: 0 8px 24px rgba(34,211,238,0.3);
-  }
-  .btn-primary:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 32px rgba(34,211,238,0.4);
-  }
-  .btn-ghost {
-    background: rgba(255,255,255,0.03);
-    color: var(--text);
-    border-color: var(--border);
-    backdrop-filter: blur(10px);
-  }
-  .btn-ghost:hover {
-    background: rgba(34,211,238,0.05);
-    border-color: var(--border-strong);
-    color: var(--cyan);
-    transform: translateY(-2px);
-  }
+        /* Arka Plan Mikro-Grid Deseni */
+        .bg-grid {
+            background-image:
+                linear-gradient(to right, rgba(46, 124, 246, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(46, 124, 246, 0.06) 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, #000 35%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, #000 35%, transparent 100%);
+        }
 
-  /* NAV */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    padding: 24px 0;
-    transition: all .4s cubic-bezier(0.4, 0, 0.2, 1);
-    backdrop-filter: blur(16px);
-    background: rgba(11,18,32,0.8);
-  }
-  nav.scrolled {
-    padding: 12px 0;
-    background: rgba(11,18,32,0.95);
-    border-bottom: 1px solid var(--border);
-  }
-  .nav-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-weight: 800;
-    font-size: 20px;
-    letter-spacing: 1.5px;
-  }
-  .brand-mark {
-    width: 32px; height: 32px;
-    transition: transform .3s ease;
-  }
-  .brand:hover .brand-mark {
-    transform: rotate(5deg) scale(1.05);
-  }
-  .nav-links {
-    display: flex;
-    gap: 40px;
-    font-size: 15px;
-    color: var(--muted);
-    font-weight: 500;
-  }
-  .nav-links a {
-    transition: color .2s ease;
-    position: relative;
-  }
-  .nav-links a::after {
-    content: '';
-    position: absolute;
-    bottom: -4px;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background: var(--cyan);
-    transition: width .3s ease;
-  }
-  .nav-links a:hover {
-    color: var(--text);
-  }
-  .nav-links a:hover::after {
-    width: 100%;
-  }
-  @media (max-width: 768px) {
-    .nav-links { display: none; }
-    nav { padding: 16px 0; }
-    nav.scrolled { padding: 10px 0; }
-  }
+        /* Yavaşça Nefes Alan Ambient Işık Küreleri */
+        @keyframes orbFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.22; }
+            50% { transform: translate(24px, -20px) scale(1.08); opacity: 0.34; }
+        }
+        .glow-orb {
+            animation: orbFloat 10s ease-in-out infinite;
+            pointer-events: none;
+        }
+        .glow-orb-delay {
+            animation: orbFloat 13s ease-in-out infinite reverse;
+            animation-delay: -3s;
+            pointer-events: none;
+        }
 
-  /* HERO */
-  .hero {
-    padding: 240px 0 180px;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero::before {
-    content: '';
-    position: absolute;
-    top: -30%; right: -15%;
-    width: 800px; height: 800px;
-    background: radial-gradient(circle, rgba(46,124,246,0.25), transparent 70%);
-    border-radius: 50%;
-    pointer-events: none;
-    animation: pulse 8s ease-in-out infinite;
-  }
-  .hero::after {
-    content: '';
-    position: absolute;
-    bottom: -20%; left: -10%;
-    width: 600px; height: 600px;
-    background: radial-gradient(circle, rgba(34,211,238,0.15), transparent 70%);
-    border-radius: 50%;
-    pointer-events: none;
-    animation: pulse 10s ease-in-out infinite reverse;
-  }
-  @keyframes pulse {
-    0%, 100% { transform: scale(1); opacity: 0.6; }
-    50% { transform: scale(1.1); opacity: 0.8; }
-  }
-  .hero h1 { margin-bottom: 36px; }
-  .hero h1 span { display: block; }
-  .hero-ctas {
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-    margin-top: 48px;
-  }
+        /* Cyan Gradient Vurgu Metni */
+        .text-gradient-cyan {
+            background: linear-gradient(135deg, #22D3EE 0%, #2E7CF6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
 
-  /* PRODUCTS */
-  .products {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 28px;
-    margin-top: 80px;
-  }
-  .product {
-    padding: 40px;
-    background: linear-gradient(135deg, var(--bg-2), var(--bg-3));
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    position: relative;
-    transition: all .4s cubic-bezier(0.4, 0, 0.2, 1);
-    overflow: hidden;
-  }
-  .product::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 4px;
-    background: linear-gradient(90deg, var(--cyan), var(--blue));
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform .4s ease;
-  }
-  .product:hover {
-    border-color: var(--border-strong);
-    transform: translateY(-8px);
-    box-shadow: var(--shadow), 0 0 40px var(--cyan-glow);
-  }
-  .product:hover::before {
-    transform: scaleX(1);
-  }
-  .product h3 { margin-bottom: 12px; }
-  .product p { color: var(--muted); font-size: 16px; line-height: 1.7; }
-  .badge {
-    display: inline-block;
-    padding: 8px 16px;
-    border-radius: 100px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    margin-top: 24px;
-    text-transform: uppercase;
-  }
-  .badge-live { 
-    background: linear-gradient(135deg, var(--cyan), var(--blue));
-    color: var(--bg);
-    box-shadow: 0 4px 16px rgba(34,211,238,0.4);
-  }
-  .badge-soon { 
-    background: rgba(148,163,184,0.1);
-    color: var(--muted); 
-    border: 1px solid var(--border);
-  }
+        /* Üst Scroll Progress Bar */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2.5px;
+            width: 0%;
+            background: linear-gradient(90deg, #2E7CF6 0%, #22D3EE 100%);
+            z-index: 100;
+            box-shadow: 0 0 12px rgba(34, 211, 238, 0.65);
+            transition: width 0.08s linear;
+        }
 
-  /* HOW IT WORKS */
-  .steps {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 32px;
-    margin-top: 80px;
-  }
-  .step {
-    padding: 40px;
-    background: linear-gradient(135deg, var(--bg-2), var(--bg-3));
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    transition: all .3s ease;
-  }
-  .step:hover {
-    border-color: var(--border-strong);
-    transform: translateY(-4px);
-  }
-  .step-num {
-    color: var(--cyan);
-    font-weight: 900;
-    font-size: 48px;
-    line-height: 1;
-    margin-bottom: 20px;
-    background: linear-gradient(135deg, var(--cyan), var(--blue));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  .step h3 { font-size: 24px; }
-  .step p { color: var(--muted); font-size: 15px; line-height: 1.7; }
+        /* Glassmorphism Kart + Fareyi Takip Eden Spotlight Efekti */
+        .neva-card {
+            position: relative;
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(46, 124, 246, 0.2);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.3s ease,
+                        box-shadow 0.3s ease;
+            overflow: hidden;
+        }
+        .neva-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                rgba(34, 211, 238, 0.11),
+                transparent 45%
+            );
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .neva-card:hover::before {
+            opacity: 1;
+        }
+        .neva-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(34, 211, 238, 0.48);
+            box-shadow: 0 18px 40px -18px rgba(34, 211, 238, 0.2);
+        }
+        .neva-card > * {
+            position: relative;
+            z-index: 1;
+        }
 
-  /* COMPARE */
-  .compare {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 32px;
-    margin-top: 80px;
-  }
-  @media (max-width: 768px) { .compare { grid-template-columns: 1fr; } }
-  .compare-col {
-    padding: 48px 40px;
-    background: linear-gradient(135deg, var(--bg-2), var(--bg-3));
-    border-radius: var(--radius);
-    border: 1px solid var(--border);
-    transition: all .3s ease;
-  }
-  .compare-col:hover {
-    transform: translateY(-4px);
-  }
-  .compare-col.ours {
-    border-color: var(--border-strong);
-    background: linear-gradient(135deg, rgba(34,211,238,0.08), var(--bg-2));
-    box-shadow: 0 0 40px var(--cyan-glow);
-  }
-  .compare-col h3 { margin-bottom: 28px; font-size: 28px; }
-  .compare-list {
-    list-style: none;
-    color: var(--muted);
-  }
-  .compare-list li {
-    padding: 16px 0;
-    border-bottom: 1px solid var(--border);
-    font-size: 16px;
-    transition: color .2s ease;
-  }
-  .compare-col.ours .compare-list li {
-    color: var(--text);
-  }
-  .compare-list li:last-child { border: 0; }
-  .compare-tag {
-    display: inline-block;
-    padding: 10px 20px;
-    border-radius: 12px;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    margin-top: 28px;
-  }
-  .tag-them { 
-    background: rgba(148,163,184,0.1);
-    color: var(--muted); 
-    border: 1px solid var(--border);
-  }
-  .tag-us { 
-    background: linear-gradient(135deg, var(--cyan), var(--blue));
-    color: var(--bg);
-    box-shadow: 0 4px 16px rgba(34,211,238,0.3);
-  }
+        /* Öne Çıkan (Featured) Kart */
+        .neva-card-featured {
+            position: relative;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.92) 0%, rgba(11, 18, 32, 0.95) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(34, 211, 238, 0.55);
+            box-shadow: 0 0 42px -14px rgba(34, 211, 238, 0.28);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.3s ease,
+                        border-color 0.3s ease;
+            overflow: hidden;
+        }
+        .neva-card-featured::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                460px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                rgba(34, 211, 238, 0.16),
+                transparent 45%
+            );
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .neva-card-featured:hover::before {
+            opacity: 1;
+        }
+        .neva-card-featured:hover {
+            transform: translateY(-5px);
+            border-color: rgba(34, 211, 238, 0.85);
+            box-shadow: 0 22px 50px -16px rgba(34, 211, 238, 0.36);
+        }
+        .neva-card-featured > * {
+            position: relative;
+            z-index: 1;
+        }
 
-  /* PRICING */
-  .pricing {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 28px;
-    margin-top: 80px;
-  }
-  .price {
-    padding: 44px 36px;
-    background: linear-gradient(135deg, var(--bg-2), var(--bg-3));
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    display: flex;
-    flex-direction: column;
-    transition: all .3s ease;
-  }
-  .price:hover {
-    transform: translateY(-4px);
-    border-color: var(--border-strong);
-  }
-  .price.featured {
-    border-color: var(--border-strong);
-    background: linear-gradient(135deg, rgba(34,211,238,0.1), var(--bg-2));
-    transform: scale(1.03);
-    box-shadow: var(--shadow), 0 0 50px var(--cyan-glow);
-  }
-  .price.featured:hover {
-    transform: scale(1.03) translateY(-4px);
-  }
-  .price h3 { font-size: 24px; }
-  .price .amount {
-    font-size: 52px;
-    font-weight: 900;
-    background: linear-gradient(135deg, var(--cyan), var(--blue));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    line-height: 1;
-    margin: 24px 0 8px;
-  }
-  .price .amount small {
-    font-size: 18px;
-    color: var(--muted);
-    font-weight: 500;
-    -webkit-text-fill-color: var(--muted);
-  }
-  .price .renew {
-    color: var(--muted);
-    font-size: 15px;
-    margin-bottom: 24px;
-  }
-  .price ul {
-    list-style: none;
-    color: var(--muted);
-    font-size: 15px;
-    margin: 24px 0 32px;
-    flex-grow: 1;
-  }
-  .price ul li {
-    padding: 10px 0;
-    padding-left: 28px;
-    position: relative;
-  }
-  .price ul li::before {
-    content: '✓';
-    color: var(--cyan);
-    position: absolute;
-    left: 0;
-    font-weight: 700;
-    font-size: 18px;
-  }
-  .fine-print {
-    color: var(--muted-2);
-    font-size: 14px;
-    margin-top: 32px;
-    text-align: center;
-  }
+        /* Scroll Reveal Animasyonu */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
 
-  /* FAQ */
-  .faq {
-    margin-top: 80px;
-    max-width: 800px;
-  }
-  .faq-item {
-    padding: 28px 0;
-    border-bottom: 1px solid var(--border);
-    transition: all .3s ease;
-  }
-  .faq-item:hover {
-    padding-left: 8px;
-  }
-  .faq-q {
-    font-weight: 600;
-    font-size: 18px;
-    margin-bottom: 12px;
-    cursor: pointer;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    transition: color .2s ease;
-  }
-  .faq-q:hover {
-    color: var(--cyan);
-  }
-  .faq-q::after {
-    content: '+';
-    color: var(--cyan);
-    font-size: 28px;
-    font-weight: 300;
-    transition: transform .3s ease;
-  }
-  .faq-item.open .faq-q::after { transform: rotate(45deg); }
-  .faq-a {
-    color: var(--muted);
-    font-size: 16px;
-    max-height: 0;
-    overflow: hidden;
-    transition: all .4s cubic-bezier(0.4, 0, 0.2, 1);
-    line-height: 1.7;
-  }
-  .faq-item.open .faq-a {
-    max-height: 300px;
-    padding-top: 12px;
-  }
+        /* SVG Veri Akış Animasyonu */
+        @keyframes flowDash {
+            to { stroke-dashoffset: -48; }
+        }
+        .flow-line {
+            stroke-dasharray: 6 6;
+            animation: flowDash 2.2s linear infinite;
+        }
+        .flow-line-out {
+            stroke-dasharray: 10 6;
+            animation: flowDash 1.4s linear infinite;
+        }
+        @keyframes pulseNode {
+            0%, 100% { opacity: 0.55; r: 5; }
+            50% { opacity: 1; r: 6.5; }
+        }
+        .pulse-node {
+            animation: pulseNode 2.6s ease-in-out infinite;
+        }
+        @keyframes coreGlow {
+            0%, 100% { filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.35)); }
+            50% { filter: drop-shadow(0 0 20px rgba(34, 211, 238, 0.72)); }
+        }
+        .n-core-glow {
+            animation: coreGlow 3.2s ease-in-out infinite;
+        }
 
-  /* PORTFOLIO */
-  .portfolio {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 28px;
-    margin-top: 80px;
-  }
-  .project {
-    padding: 36px;
-    background: linear-gradient(135deg, var(--bg-2), var(--bg-3));
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    transition: all .3s ease;
-  }
-  .project:hover {
-    border-color: var(--border-strong);
-    transform: translateY(-6px);
-    box-shadow: var(--shadow);
-  }
-  .project .kind {
-    font-size: 13px;
-    color: var(--cyan);
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 12px;
-    font-weight: 600;
-  }
-  .project h3 { font-size: 20px; }
-  .project p { color: var(--muted); font-size: 15px; margin-top: 12px; }
+        /* Aktif Navbar Linki (Scroll-Spy) */
+        .nav-link {
+            position: relative;
+            transition: color 0.25s ease;
+        }
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #2E7CF6, #22D3EE);
+            border-radius: 2px;
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 0.25s ease;
+        }
+        .nav-link.active {
+            color: #F8FAFC;
+        }
+        .nav-link.active::after {
+            transform: scaleX(1);
+        }
 
-  /* CONTACT */
-  .contact {
-    text-align: center;
-    padding: 180px 0;
-    position: relative;
-    overflow: hidden;
-  }
-  .contact::before {
-    content: '';
-    position: absolute;
-    top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
-    width: 1000px; height: 600px;
-    background: radial-gradient(circle, rgba(34,211,238,0.1), transparent 60%);
-    pointer-events: none;
-  }
-  .contact .lead {
-    margin: 32px auto 48px;
-    max-width: 600px;
-  }
-  .contact-actions {
-    display: flex;
-    gap: 20px;
-    justify-content: center;
-    flex-wrap: wrap;
-    position: relative;
-    z-index: 1;
-  }
+        /* SSS Akordeon */
+        .faq-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+            opacity: 0;
+        }
+        .faq-content > div {
+            overflow: hidden;
+        }
+        .faq-item.active .faq-content {
+            grid-template-rows: 1fr;
+            opacity: 1;
+        }
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+            color: #22D3EE;
+        }
+        .faq-item.active {
+            border-color: rgba(34, 211, 238, 0.45);
+        }
 
-  /* FOOTER */
-  footer {
-    border-top: 1px solid var(--border);
-    padding: 48px 0;
-    color: var(--muted-2);
-    font-size: 15px;
-  }
-  .foot-inner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 20px;
-  }
-  .foot-links {
-    display: flex;
-    gap: 24px;
-  }
-  .foot-links a {
-    transition: color .2s ease;
-  }
-  .foot-links a:hover { color: var(--cyan); }
+        /* Floating WhatsApp Pulse */
+        @keyframes waPulse {
+            0% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.45); }
+            70% { box-shadow: 0 0 0 16px rgba(34, 211, 238, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0); }
+        }
+        .wa-fab {
+            animation: waPulse 2.8s infinite;
+        }
 
-  /* Responsive adjustments */
-  @media (max-width: 768px) {
-    .hero { padding: 180px 0 120px; }
-    h1 { font-size: clamp(36px, 10vw, 64px); }
-    h2 { font-size: clamp(28px, 7vw, 48px); }
-    .btn { padding: 16px 28px; font-size: 15px; }
-  }
-</style>
+        /* Modal Geçişi */
+        #demo-modal {
+            transition: opacity 0.25s ease;
+        }
+        #demo-modal-panel {
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+        }
+        #demo-modal.open #demo-modal-panel {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+        #demo-modal:not(.open) #demo-modal-panel {
+            transform: scale(0.96) translateY(12px);
+            opacity: 0;
+        }
+        /* Özel Kaydırma Çubuğu */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B1220;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(46, 124, 246, 0.35);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(34, 211, 238, 0.55);
+        }
+    </style>
 </head>
-<body>
+<body class="antialiased selection:bg-[#22D3EE]/20 selection:text-[#22D3EE] relative">
 
-<nav id="navbar">
-  <div class="container nav-inner">
-    <a href="#top" class="brand">
-      <svg class="brand-mark" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-        <rect width="100" height="100" rx="20" fill="#0B1220" stroke="#22D3EE" stroke-width="2"/>
-        <path d="M30 75 L30 25 L50 55 L50 25 M55 25 L55 75 L75 45 L75 75" stroke="#22D3EE" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-        <circle cx="30" cy="25" r="4" fill="#2E7CF6"/>
-        <circle cx="75" cy="75" r="4" fill="#2E7CF6"/>
-      </svg>
-      NEVA
+    <!-- Üst Scroll Progress Bar -->
+    <div id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Arka Plan Mikro-Grid ve Ambient Işık Küreleri -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none" aria-hidden="true">
+        <div class="absolute inset-0 bg-grid"></div>
+        <div class="glow-orb absolute -top-24 -left-24 w-[480px] h-[480px] rounded-full bg-[#2E7CF6] blur-[140px]"></div>
+        <div class="glow-orb-delay absolute top-1/3 -right-32 w-[520px] h-[520px] rounded-full bg-[#22D3EE] blur-[160px] opacity-20"></div>
+        <div class="glow-orb absolute bottom-0 left-1/3 w-[440px] h-[440px] rounded-full bg-[#2E7CF6] blur-[150px] opacity-15"></div>
+    </div>
+
+    <!-- STICKY GLASSMORPHISM NAVBAR -->
+    <header class="sticky top-0 z-50 border-b border-[#2E7CF6]/15 bg-[#0B1220]/75 backdrop-blur-xl">
+        <div class="max-w-6xl mx-auto px-5 sm:px-6 h-20 flex items-center justify-between">
+            <!-- Sol: Özel SVG N Monogram + NEVA Logo -->
+            <a href="#hero" class="flex items-center gap-3 group" aria-label="NEVA Ana Sayfa">
+                <svg class="w-9 h-9 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="40" height="40" rx="10" fill="#0F172A" stroke="rgba(46,124,246,0.5)" stroke-width="1.5"/>
+                    <path d="M12 29V11L28 29V11" stroke="url(#nevaLogoGrad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <defs>
+                        <linearGradient id="nevaLogoGrad" x1="12" y1="11" x2="28" y2="29" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#22D3EE"/>
+                            <stop offset="1" stop-color="#2E7CF6"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span class="font-extrabold text-xl tracking-tight text-[#F8FAFC]">NEVA</span>
+            </a>
+
+            <!-- Orta: Scroll-Spy Bölüm Linkleri -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-[#94A3B8]" aria-label="Ana menü">
+                <a href="#sistemler" class="nav-link hover:text-[#F8FAFC]">Sistemler</a>
+                <a href="#nasil-calisir" class="nav-link hover:text-[#F8FAFC]">Nasıl Çalışır</a>
+                <a href="#fark" class="nav-link hover:text-[#F8FAFC]">Fark</a>
+                <a href="#fiyat" class="nav-link hover:text-[#F8FAFC]">Fiyat</a>
+                <a href="#sss" class="nav-link hover:text-[#F8FAFC]">SSS</a>
+                <a href="#portfoy" class="nav-link hover:text-[#F8FAFC]">Portföy</a>
+            </nav>
+
+            <!-- Sağ: WhatsApp'tan Yaz & Hamburger -->
+            <div class="flex items-center gap-3">
+                <a href="https://wa.me/905436091818?text=Merhaba%2C%20NEVA%20sistemleri%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
+                   target="_blank" rel="noopener noreferrer"
+                   class="hidden sm:inline-flex items-center gap-2 bg-[#2E7CF6] hover:bg-[#2563EB] text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-all shadow-lg shadow-[#2E7CF6]/20 hover:shadow-[#22D3EE]/25">
+                    WhatsApp'tan Yaz <span aria-hidden="true">→</span>
+                </a>
+                <button id="mobile-menu-btn" type="button" aria-label="Menüyü aç" aria-expanded="false"
+                        class="md:hidden p-2.5 rounded-xl border border-[#2E7CF6]/25 bg-[#0F172A]/80 text-[#F8FAFC] hover:border-[#22D3EE]/50 transition-colors">
+                    <svg id="icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobil Açılır Menü -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-[#2E7CF6]/15 bg-[#0B1220]/95 backdrop-blur-xl px-5 py-6 space-y-4">
+            <a href="#sistemler" class="mobile-link block text-base font-medium text-[#94A3B8] hover:text-[#F8FAFC]">Sistemler</a>
+            <a href="#nasil-calisir" class="mobile-link block text-base font-medium text-[#94A3B8] hover:text-[#F8FAFC]">Nasıl Çalışır</a>
+            <a href="#fark" class="mobile-link block text-base font-medium text-[#94A3B8] hover:text-[#F8FAFC]">Fark</a>
+            <a href="#fiyat" class="mobile-link block text-base font-medium text-[#94A3B8] hover:text-[#F8FAFC]">Fiyat</a>
+            <a href="#sss" class="mobile-link block text-base font-medium text-[#94A3B8] hover:text-[#F8FAFC]">SSS</a>
+            <a href="#portfoy" class="mobile-link block text-base font-medium text-[#94A3B8] hover:text-[#F8FAFC]">Portföy</a>
+            <a href="https://wa.me/905436091818?text=Merhaba%2C%20NEVA%20sistemleri%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
+               target="_blank" rel="noopener noreferrer"
+               class="inline-flex w-full justify-center items-center gap-2 bg-[#2E7CF6] hover:bg-[#2563EB] text-white text-sm font-semibold px-5 py-3.5 rounded-xl transition-colors">
+                WhatsApp'tan Yaz →
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. HERO -->
+        <section id="hero" class="py-16 sm:py-24 lg:py-28 px-5 sm:px-6">
+            <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                <!-- Sol İçerik -->
+                <div class="lg:col-span-7 text-center lg:text-left reveal">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#22D3EE]/30 bg-[#22D3EE]/10 text-[#22D3EE] text-xs font-semibold tracking-wide uppercase mb-7">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#22D3EE] animate-pulse"></span>
+                        İşletme sistemleri stüdyosu
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1] tracking-tight text-[#F8FAFC] mb-6">
+                        Dağınık işleri <span class="text-gradient-cyan">tek akışa</span> bağlıyoruz.
+                    </h1>
+                    <p class="text-lg sm:text-xl text-[#94A3B8] leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-9">
+                        NEVA, işletmenin mesajını, randevusunu, siparişini ve raporunu tek sistemde toplayan çalışan yazılımlar kurar. Kurarız, işletiriz, raporlarız.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-9">
+                        <a href="https://wa.me/905436091818?text=Merhaba%2C%20demo%20i%C3%A7in%20yaz%C4%B1yorum."
+                           target="_blank" rel="noopener noreferrer"
+                           class="w-full sm:w-auto inline-flex justify-center items-center gap-2 bg-[#2E7CF6] hover:bg-[#2563EB] text-white font-semibold px-7 py-4 rounded-xl transition-all shadow-lg shadow-[#2E7CF6]/25 hover:shadow-[#22D3EE]/30 hover:-translate-y-0.5">
+                            Demo için yaz <span aria-hidden="true">→</span>
+                        </a>
+                        <a href="#sistemler"
+                           class="w-full sm:w-auto inline-flex justify-center items-center gap-2 border border-[#2E7CF6]/30 hover:border-[#22D3EE]/60 bg-[#0F172A]/80 backdrop-blur text-[#F8FAFC] font-semibold px-7 py-4 rounded-xl transition-all hover:-translate-y-0.5">
+                            Sistemleri incele
+                        </a>
+                    </div>
+                    <!-- Minimal Güven Şeridi -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-3 gap-y-2 text-xs sm:text-sm font-medium text-[#94A3B8]">
+                        <span class="inline-flex items-center gap-1.5"><span class="text-[#22D3EE]">●</span> 30 dk kurulum</span>
+                        <span class="text-slate-700">·</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="text-[#22D3EE]">●</span> Kendi numaranız</span>
+                        <span class="text-slate-700">·</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="text-[#22D3EE]">●</span> 2 hafta pilot</span>
+                    </div>
+                </div>
+
+                <!-- Sağ: Canlı Animasyonlu SVG Veri Akış Diyagramı -->
+                <div class="lg:col-span-5 flex justify-center reveal" style="transition-delay: 120ms;">
+                    <div class="w-full max-w-md neva-card rounded-3xl p-6 sm:p-8 relative">
+                        <div class="flex items-center justify-between text-[11px] font-medium text-[#94A3B8] mb-3">
+                            <span class="inline-flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-[#22D3EE] animate-pulse"></span>
+                                Canlı akış simülasyonu
+                            </span>
+                            <span class="text-[#22D3EE]/90 font-semibold">NEVA CORE</span>
+                        </div>
+                        <svg viewBox="0 0 420 300" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto" role="img" aria-label="Mesaj, Randevu, Sipariş ve Rapor akışlarının NEVA sisteminde birleşmesi">
+                            <defs>
+                                <linearGradient id="flowGrad1" x1="20" y1="60" x2="210" y2="150" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#94A3B8" stop-opacity="0.3"/>
+                                    <stop offset="0.55" stop-color="#2E7CF6"/>
+                                    <stop offset="1" stop-color="#22D3EE"/>
+                                </linearGradient>
+                                <linearGradient id="flowGrad2" x1="20" y1="240" x2="210" y2="150" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#94A3B8" stop-opacity="0.3"/>
+                                    <stop offset="0.55" stop-color="#2E7CF6"/>
+                                    <stop offset="1" stop-color="#22D3EE"/>
+                                </linearGradient>
+                                <linearGradient id="nMonogramGrad" x1="230" y1="110" x2="290" y2="190" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#22D3EE"/>
+                                    <stop offset="1" stop-color="#2E7CF6"/>
+                                </linearGradient>
+                                <radialGradient id="coreHalo" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.28"/>
+                                    <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+                                </radialGradient>
+                            </defs>
+
+                            <!-- Merkez Hale -->
+                            <circle cx="258" cy="150" r="78" fill="url(#coreHalo)"/>
+
+                            <!-- Sol: Dağınık Giriş Çizgileri -->
+                            <path d="M26 56 C 95 56, 118 150, 206 150" stroke="url(#flowGrad1)" stroke-width="2" class="flow-line"/>
+                            <path d="M40 118 C 105 118, 128 150, 206 150" stroke="url(#flowGrad1)" stroke-width="2" class="flow-line" style="animation-delay:-0.5s"/>
+                            <path d="M22 184 C 100 184, 128 150, 206 150" stroke="url(#flowGrad2)" stroke-width="2" class="flow-line" style="animation-delay:-1s"/>
+                            <path d="M38 244 C 110 244, 128 150, 206 150" stroke="url(#flowGrad2)" stroke-width="2" class="flow-line" style="animation-delay:-1.5s"/>
+
+                            <!-- Sol Düğümler -->
+                            <circle cx="26" cy="56" r="5" fill="#94A3B8" class="pulse-node"/>
+                            <circle cx="40" cy="118" r="5" fill="#2E7CF6" class="pulse-node" style="animation-delay:0.4s"/>
+                            <circle cx="22" cy="184" r="5" fill="#94A3B8" class="pulse-node" style="animation-delay:0.9s"/>
+                            <circle cx="38" cy="244" r="5" fill="#2E7CF6" class="pulse-node" style="animation-delay:1.3s"/>
+
+                            <!-- Etiketler -->
+                            <rect x="38" y="39" width="58" height="22" rx="6" fill="#0B1220" stroke="rgba(148,163,184,0.28)"/>
+                            <text x="67" y="54" text-anchor="middle" fill="#CBD5E1" font-size="11" font-weight="500" font-family="Inter, sans-serif">Mesaj</text>
+
+                            <rect x="52" y="101" width="68" height="22" rx="6" fill="#0B1220" stroke="rgba(46,124,246,0.35)"/>
+                            <text x="86" y="116" text-anchor="middle" fill="#CBD5E1" font-size="11" font-weight="500" font-family="Inter, sans-serif">Randevu</text>
+
+                            <rect x="34" y="167" width="62" height="22" rx="6" fill="#0B1220" stroke="rgba(148,163,184,0.28)"/>
+                            <text x="65" y="182" text-anchor="middle" fill="#CBD5E1" font-size="11" font-weight="500" font-family="Inter, sans-serif">Sipariş</text>
+
+                            <rect x="50" y="227" width="56" height="22" rx="6" fill="#0B1220" stroke="rgba(46,124,246,0.35)"/>
+                            <text x="78" y="242" text-anchor="middle" fill="#CBD5E1" font-size="11" font-weight="500" font-family="Inter, sans-serif">Rapor</text>
+
+                            <!-- Merkez Parlayan N Monogram Kutusu -->
+                            <g class="n-core-glow">
+                                <rect x="206" y="98" width="104" height="104" rx="22" fill="#0B1220" stroke="#22D3EE" stroke-opacity="0.7" stroke-width="1.8"/>
+                                <path d="M235 174V126L281 174V126" stroke="url(#nMonogramGrad)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                            </g>
+
+                            <!-- Sağ: Düzenli Atan Veri Akışı -->
+                            <path d="M310 150 H396" stroke="#22D3EE" stroke-width="3" stroke-linecap="round" class="flow-line-out"/>
+                            <path d="M385 140L397 150L385 160" stroke="#22D3EE" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            <text x="355" y="135" text-anchor="middle" fill="#22D3EE" font-size="10.5" font-weight="600" font-family="Inter, sans-serif">Tek Akış</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. SİSTEMLER -->
+        <section id="sistemler" class="py-24 px-5 sm:px-6 border-t border-[#2E7CF6]/10">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#F8FAFC]">
+                        Tek çatı, <span class="text-gradient-cyan">sırayla gelen</span> sistemler.
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                    <!-- Kart 1: NEVA Randevu -->
+                    <div class="neva-card-featured rounded-2xl p-8 flex flex-col justify-between reveal">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-[#22D3EE]/15 text-[#22D3EE] border border-[#22D3EE]/40 shadow-[0_0_16px_rgba(34,211,238,0.22)]">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-[#22D3EE] animate-pulse"></span>
+                                    PİLOT AÇIK
+                                </span>
+                                <div class="w-10 h-10 rounded-xl bg-[#22D3EE]/10 border border-[#22D3EE]/25 flex items-center justify-center text-[#22D3EE]">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                        <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <h3 class="text-2xl font-extrabold text-[#F8FAFC] mb-3">NEVA Randevu</h3>
+                            <p class="text-[#94A3B8] text-base leading-relaxed">
+                                Salon WhatsApp asistanı
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Kart 2: NEVA Sıra -->
+                    <div class="neva-card rounded-2xl p-8 flex flex-col justify-between reveal" style="transition-delay: 100ms;">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-slate-800/90 text-[#94A3B8] border border-slate-700">
+                                    YOLDA
+                                </span>
+                                <div class="w-10 h-10 rounded-xl bg-slate-800/70 border border-slate-700/80 flex items-center justify-center text-[#94A3B8]">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                        <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <h3 class="text-2xl font-extrabold text-[#F8FAFC] mb-3">NEVA Sıra</h3>
+                            <p class="text-[#94A3B8] text-base leading-relaxed">
+                                Servis &amp; iş emri takibi
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Kart 3: NEVA Panel -->
+                    <div class="neva-card rounded-2xl p-8 flex flex-col justify-between reveal" style="transition-delay: 200ms;">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-slate-800/90 text-[#94A3B8] border border-slate-700">
+                                    YOLDA
+                                </span>
+                                <div class="w-10 h-10 rounded-xl bg-slate-800/70 border border-slate-700/80 flex items-center justify-center text-[#94A3B8]">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                        <path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-5"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <h3 class="text-2xl font-extrabold text-[#F8FAFC] mb-3">NEVA Panel</h3>
+                            <p class="text-[#94A3B8] text-base leading-relaxed">
+                                KOBİ sipariş-stok-rapor
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 21 Sektör Demo Modalı Açma Butonu -->
+                <div class="mt-12 text-center reveal" style="transition-delay: 240ms;">
+                    <button id="open-demo-modal" type="button"
+                            class="inline-flex items-center gap-2.5 px-8 py-4 rounded-xl border border-[#22D3EE]/40 bg-[#0F172A]/85 hover:bg-[#13203A] hover:border-[#22D3EE] text-[#F8FAFC] font-semibold transition-all shadow-lg shadow-[#22D3EE]/10 hover:-translate-y-0.5">
+                        Demo panelleri dene <span class="text-[#22D3EE] text-sm font-medium bg-[#22D3EE]/10 px-2 py-0.5 rounded-md">21 sektör</span>
+                        <span class="text-[#22D3EE]" aria-hidden="true">→</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. NASIL ÇALIŞIR -->
+        <section id="nasil-calisir" class="py-24 px-5 sm:px-6 border-t border-[#2E7CF6]/10">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#F8FAFC]">
+                        Nasıl <span class="text-gradient-cyan">çalışır?</span>
+                    </h2>
+                </div>
+
+                <div class="relative grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                    <!-- Yatay Animasyonlu Bağlantı Çizgisi (Desktop) -->
+                    <div class="hidden md:block absolute top-1/2 left-[16%] right-[16%] -translate-y-1/2 h-px pointer-events-none z-0" aria-hidden="true">
+                        <svg class="w-full h-4 -mt-2" preserveAspectRatio="none" viewBox="0 0 600 10">
+                            <line x1="0" y1="5" x2="600" y2="5" stroke="rgba(34,211,238,0.35)" stroke-width="2" class="flow-line"/>
+                        </svg>
+                    </div>
+
+                    <!-- 01 -->
+                    <div class="neva-card rounded-2xl p-8 reveal relative z-10">
+                        <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[#22D3EE]/10 border border-[#22D3EE]/30 text-xl font-extrabold text-[#22D3EE] mb-5">01</div>
+                        <h3 class="text-2xl font-extrabold text-[#F8FAFC] mb-3">Kur</h3>
+                        <p class="text-[#94A3B8] text-base leading-relaxed">
+                            Hizmet listesi + saatler, 30 dakikada
+                        </p>
+                    </div>
+
+                    <!-- 02 -->
+                    <div class="neva-card rounded-2xl p-8 reveal relative z-10" style="transition-delay: 110ms;">
+                        <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[#22D3EE]/10 border border-[#22D3EE]/30 text-xl font-extrabold text-[#22D3EE] mb-5">02</div>
+                        <h3 class="text-2xl font-extrabold text-[#F8FAFC] mb-3">Çalışsın</h3>
+                        <p class="text-[#94A3B8] text-base leading-relaxed">
+                            Anında cevap, randevu takvime, hatırlatma
+                        </p>
+                    </div>
+
+                    <!-- 03 -->
+                    <div class="neva-card rounded-2xl p-8 reveal relative z-10" style="transition-delay: 220ms;">
+                        <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[#22D3EE]/10 border border-[#22D3EE]/30 text-xl font-extrabold text-[#22D3EE] mb-5">03</div>
+                        <h3 class="text-2xl font-extrabold text-[#F8FAFC] mb-3">Raporla</h3>
+                        <p class="text-[#94A3B8] text-base leading-relaxed">
+                            Mesaj, randevu, gelmeyen oranı
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. FARK -->
+        <section id="fark" class="py-24 px-5 sm:px-6 border-t border-[#2E7CF6]/10">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#F8FAFC]">
+                        Yazılım mı, <span class="text-gradient-cyan">sistem mi?</span>
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-4xl mx-auto">
+                    <!-- Sol: Sönük / Kırmızımsı-gri -->
+                    <div class="rounded-2xl p-8 sm:p-10 bg-[#0F172A]/60 border border-rose-500/20 flex flex-col justify-between reveal">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <h3 class="text-2xl font-extrabold text-slate-300">Yazılım almak</h3>
+                                <span class="w-9 h-9 rounded-lg bg-rose-500/10 border border-rose-500/25 flex items-center justify-center text-rose-400 font-bold">✕</span>
+                            </div>
+                            <p class="text-[#94A3B8] text-lg leading-relaxed mb-8">
+                                Kur, Ayarla, Takip et
+                            </p>
+                        </div>
+                        <div class="pt-6 border-t border-slate-800/80 flex items-center justify-between">
+                            <span class="inline-flex px-4 py-1.5 rounded-full text-sm font-extrabold tracking-wider uppercase bg-rose-500/10 text-rose-300 border border-rose-500/25">
+                                SENDE
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Sağ: Parlayan Mavi / Cyan -->
+                    <div class="neva-card-featured rounded-2xl p-8 sm:p-10 flex flex-col justify-between reveal" style="transition-delay: 120ms;">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <h3 class="text-2xl font-extrabold text-[#F8FAFC]">Sistem kurdurmak</h3>
+                                <span class="w-9 h-9 rounded-lg bg-[#22D3EE]/15 border border-[#22D3EE]/40 flex items-center justify-center text-[#22D3EE] font-bold">✓</span>
+                            </div>
+                            <p class="text-slate-200 text-lg leading-relaxed mb-8">
+                                Kurulum, İşletme, Rapor
+                            </p>
+                        </div>
+                        <div class="pt-6 border-t border-[#22D3EE]/25 flex items-center justify-between">
+                            <span class="inline-flex px-4 py-1.5 rounded-full text-sm font-extrabold tracking-wider uppercase bg-[#22D3EE]/15 text-[#22D3EE] border border-[#22D3EE]/45 shadow-[0_0_20px_rgba(34,211,238,0.22)]">
+                                BİZDE
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. FİYAT -->
+        <section id="fiyat" class="py-24 px-5 sm:px-6 border-t border-[#2E7CF6]/10">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#F8FAFC]">
+                        Ulaşılabilir <span class="text-gradient-cyan">çözümler.</span>
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+                    <!-- Kart 1: Önerilen -->
+                    <div class="neva-card-featured rounded-2xl p-8 flex flex-col justify-between reveal">
+                        <div>
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-[#22D3EE]/15 text-[#22D3EE] border border-[#22D3EE]/40 mb-6">
+                                Önerilen
+                            </span>
+                            <h3 class="text-xl font-extrabold text-[#F8FAFC] mb-4">NEVA Randevu · Kur &amp; İşlet</h3>
+                            <div class="mb-6">
+                                <div class="text-sm text-[#22D3EE] font-medium mb-1">2 hafta pilot 1.500 TL</div>
+                                <div class="text-3xl font-extrabold text-[#F8FAFC]">1.500 TL<span class="text-base font-medium text-[#94A3B8]">/ay</span></div>
+                            </div>
+                            <p class="text-[#94A3B8] text-base leading-relaxed mb-8">
+                                Kurulum + işletme + sonuç raporu. Değmezse devam yok.
+                            </p>
+                        </div>
+                        <a href="https://wa.me/905436091818?text=Merhaba%2C%20NEVA%20Randevu%20%C2%B7%20Kur%20%26%20%C4%B0%C5%9Flet%20(2%20hafta%20pilot%201.500%20TL)%20paketi%20i%C3%A7in%20yaz%C4%B1yorum."
+                           target="_blank" rel="noopener noreferrer"
+                           class="w-full inline-flex justify-center items-center gap-2 bg-[#2E7CF6] hover:bg-[#2563EB] text-white font-semibold px-6 py-3.5 rounded-xl transition-all shadow-lg shadow-[#2E7CF6]/25">
+                            WhatsApp'tan başlat <span aria-hidden="true">→</span>
+                        </a>
+                    </div>
+
+                    <!-- Kart 2 -->
+                    <div class="neva-card rounded-2xl p-8 flex flex-col justify-between reveal" style="transition-delay: 100ms;">
+                        <div>
+                            <h3 class="text-xl font-extrabold text-[#F8FAFC] mb-4 mt-0 lg:mt-11">NEVA Randevu Panel · Kendin kullan</h3>
+                            <div class="mb-6">
+                                <div class="text-3xl font-extrabold text-[#F8FAFC]">400 TL<span class="text-base font-medium text-[#94A3B8]">/ay</span></div>
+                            </div>
+                            <p class="text-[#94A3B8] text-base leading-relaxed mb-8">
+                                Randevu paneli + takvim + rapor. Kurulum bizden.
+                            </p>
+                        </div>
+                        <a href="https://wa.me/905436091818?text=Merhaba%2C%20NEVA%20Randevu%20Panel%20%C2%B7%20Kendin%20kullan%20(400%20TL%2Fay)%20paketi%20i%C3%A7in%20bilgi%20almak%20istiyorum."
+                           target="_blank" rel="noopener noreferrer"
+                           class="w-full inline-flex justify-center items-center gap-2 border border-[#2E7CF6]/35 hover:border-[#22D3EE] bg-[#0B1220]/80 text-[#F8FAFC] font-semibold px-6 py-3.5 rounded-xl transition-colors">
+                            Bilgi al <span aria-hidden="true">→</span>
+                        </a>
+                    </div>
+
+                    <!-- Kart 3 -->
+                    <div class="neva-card rounded-2xl p-8 flex flex-col justify-between reveal" style="transition-delay: 200ms;">
+                        <div>
+                            <h3 class="text-xl font-extrabold text-[#F8FAFC] mb-4 mt-0 lg:mt-11">Özel yazılım / diğer sektörler</h3>
+                            <div class="mb-6">
+                                <div class="text-3xl font-extrabold text-[#F8FAFC]">Teklife özel</div>
+                            </div>
+                            <p class="text-[#94A3B8] text-base leading-relaxed mb-8">
+                                Web, e-ticaret, yönetim sistemi.
+                            </p>
+                        </div>
+                        <a href="https://wa.me/905436091818?text=Merhaba%2C%20%C3%B6zel%20yaz%C4%B1l%C4%B1m%20%2F%20di%C4%9Fer%20sekt%C3%B6rler%20i%C3%A7in%20teklif%20almak%20istiyorum."
+                           target="_blank" rel="noopener noreferrer"
+                           class="w-full inline-flex justify-center items-center gap-2 border border-[#2E7CF6]/35 hover:border-[#22D3EE] bg-[#0B1220]/80 text-[#F8FAFC] font-semibold px-6 py-3.5 rounded-xl transition-colors">
+                            Teklif al <span aria-hidden="true">→</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Dipnot -->
+                <p class="text-center text-xs sm:text-sm text-[#94A3B8] mt-10 reveal">
+                    Fiyatlar başlangıç kapsamıdır; alan adı, barındırma ve vergiler ayrıca değerlendirilir.
+                </p>
+            </div>
+        </section>
+
+        <!-- 6. SSS -->
+        <section id="sss" class="py-24 px-5 sm:px-6 border-t border-[#2E7CF6]/10">
+            <div class="max-w-3xl mx-auto">
+                <div class="text-center mb-14 reveal">
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#F8FAFC]">
+                        Sık <span class="text-gradient-cyan">sorulanlar.</span>
+                    </h2>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="faq-item neva-card rounded-2xl reveal">
+                        <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-6 text-left">
+                            <span class="font-bold text-lg text-[#F8FAFC]">Kendi numaram mı?</span>
+                            <span class="faq-icon text-2xl font-light text-[#94A3B8] transition-transform duration-300 leading-none select-none">+</span>
+                        </button>
+                        <div class="faq-content">
+                            <div>
+                                <p class="px-6 pb-6 text-[#94A3B8] text-base leading-relaxed">
+                                    Evet, müşterilerin alıştığı numara.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item neva-card rounded-2xl reveal" style="transition-delay: 80ms;">
+                        <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-6 text-left">
+                            <span class="font-bold text-lg text-[#F8FAFC]">Bot mu konuşur?</span>
+                            <span class="faq-icon text-2xl font-light text-[#94A3B8] transition-transform duration-300 leading-none select-none">+</span>
+                        </button>
+                        <div class="faq-content">
+                            <div>
+                                <p class="px-6 pb-6 text-[#94A3B8] text-base leading-relaxed">
+                                    İlk 2 hafta her cevap kontrolümüzde.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item neva-card rounded-2xl reveal" style="transition-delay: 160ms;">
+                        <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-6 text-left">
+                            <span class="font-bold text-lg text-[#F8FAFC]">Verilerim nerede?</span>
+                            <span class="faq-icon text-2xl font-light text-[#94A3B8] transition-transform duration-300 leading-none select-none">+</span>
+                        </button>
+                        <div class="faq-content">
+                            <div>
+                                <p class="px-6 pb-6 text-[#94A3B8] text-base leading-relaxed">
+                                    Salonun kendi takviminde.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item neva-card rounded-2xl reveal" style="transition-delay: 240ms;">
+                        <button type="button" class="faq-trigger w-full flex items-center justify-between gap-4 p-6 text-left">
+                            <span class="font-bold text-lg text-[#F8FAFC]">İşe yaramazsa?</span>
+                            <span class="faq-icon text-2xl font-light text-[#94A3B8] transition-transform duration-300 leading-none select-none">+</span>
+                        </button>
+                        <div class="faq-content">
+                            <div>
+                                <p class="px-6 pb-6 text-[#94A3B8] text-base leading-relaxed">
+                                    Pilot sonunda rapor. Değmezse devam yok.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. PORTFÖY -->
+        <section id="portfoy" class="py-24 px-5 sm:px-6 border-t border-[#2E7CF6]/10">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#F8FAFC]">
+                        Fikirden ekrana, <span class="text-gradient-cyan">işe yarayan</span> projeler.
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                    <!-- Proje 1: Cadde Burger & Hot Dog -->
+                    <a href="https://wa.me/905436091818?text=Merhaba%2C%20Cadde%20Burger%20%26%20Hot%20Dog%20projesi%20gibi%20bir%20sistem%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
+                       target="_blank" rel="noopener noreferrer"
+                       class="neva-card rounded-2xl p-6 flex flex-col justify-between group reveal">
+                        <!-- Mini Mockup SVG -->
+                        <div class="rounded-xl bg-[#0B1220] border border-[#2E7CF6]/20 p-4 mb-6 overflow-hidden">
+                            <div class="flex items-center gap-1.5 mb-3">
+                                <span class="w-2 h-2 rounded-full bg-slate-700"></span>
+                                <span class="w-2 h-2 rounded-full bg-slate-700"></span>
+                                <span class="w-2 h-2 rounded-full bg-slate-700"></span>
+                            </div>
+                            <div class="h-2 w-2/3 rounded bg-amber-400/35 mb-2"></div>
+                            <div class="h-2 w-1/2 rounded bg-slate-700/80 mb-4"></div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div class="h-12 rounded-lg bg-gradient-to-br from-amber-500/20 to-orange-500/10 border border-amber-500/20"></div>
+                                <div class="h-12 rounded-lg bg-slate-800/70 border border-slate-700/60"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-extrabold text-[#F8FAFC] mb-3">Cadde Burger &amp; Hot Dog</h3>
+                            <span class="inline-flex items-center gap-1.5 text-[#22D3EE] font-semibold text-sm group-hover:translate-x-1 transition-transform">
+                                Siteyi gör <span aria-hidden="true">↗</span>
+                            </span>
+                        </div>
+                    </a>
+
+                    <!-- Proje 2: MYB Akademi -->
+                    <a href="https://wa.me/905436091818?text=Merhaba%2C%20MYB%20Akademi%20projesi%20gibi%20bir%20sistem%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
+                       target="_blank" rel="noopener noreferrer"
+                       class="neva-card rounded-2xl p-6 flex flex-col justify-between group reveal" style="transition-delay: 100ms;">
+                        <!-- Mini Mockup SVG -->
+                        <div class="rounded-xl bg-[#0B1220] border border-[#2E7CF6]/20 p-4 mb-6 overflow-hidden">
+                            <div class="flex items-center gap-1.5 mb-3">
+                                <span class="w-2 h-2 rounded-full bg-slate-700"></span>
+                                <span class="w-2 h-2 rounded-full bg-slate-700"></span>
+                                <span class="w-2 h-2 rounded-full bg-slate-700"></span>
+                            </div>
+                            <div class="h-2 w-3/4 rounded bg-[#22D3EE]/35 mb-2"></div>
+                            <div class="h-2 w-1/3 rounded bg-slate-700/80 mb-4"></div>
+                            <div class="space-y-2">
+                                <div class="h-5 rounded-md bg-gradient-to-r from-[#2E7CF6]/25 to-transparent border border-[#2E7CF6]/25"></div>
+                                <div class="h-5 rounded-md bg-slate-800/70 border border-slate-700/60"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-extrabold text-[#F8FAFC] mb-3">MYB Akademi</h3>
+                            <span class="inline-flex items-center gap-1.5 text-[#22D3EE] font-semibold text-sm group-hover:translate-x-1 transition-transform">
+                                Siteyi gör <span aria-hidden="true">↗</span>
+                            </span>
+                        </div>
+                    </a>
+
+                    <!-- Proje 3: Hayal Garden -->
+                    <a href="https://wa.me/905436091818?text=Merhaba%2C%20Hayal%20Garden%20projesi%20gibi%20bir%20sistem%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
+                       target="_blank" rel="noopener noreferrer"
+                       class="neva-card rounded-2xl p-6 flex flex-col justify-between group reveal" style="transition-delay: 200ms;">
+                        <!-- Mini Mockup SVG -->
+                        <div class="rounded-xl bg-[#0B1220] border border-[#2E7CF6]/20 p-4 mb-6 overflow-hidden">
+                            <div class="flex items-center gap-1.5 mb-3">
+                                <span class="w-2 h-2 rounded-full bg-slate-700"></span>
+                                <span class="w-2 h-2 rounded-full bg-slate-700"></span>
+                                <span class="w-2 h-2 rounded-full bg-slate-700"></span>
+                            </div>
+                            <div class="h-2 w-1/2 rounded bg-emerald-400/35 mb-2"></div>
+                            <div class="h-2 w-2/3 rounded bg-slate-700/80 mb-4"></div>
+                            <div class="grid grid-cols-3 gap-2">
+                                <div class="h-12 rounded-lg bg-emerald-500/15 border border-emerald-500/20"></div>
+                                <div class="h-12 rounded-lg bg-emerald-500/10 border border-emerald-500/15"></div>
+                                <div class="h-12 rounded-lg bg-slate-800/70 border border-slate-700/60"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-extrabold text-[#F8FAFC] mb-3">Hayal Garden</h3>
+                            <span class="inline-flex items-center gap-1.5 text-[#22D3EE] font-semibold text-sm group-hover:translate-x-1 transition-transform">
+                                Siteyi gör <span aria-hidden="true">↗</span>
+                            </span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. İLETİŞİM -->
+        <section id="iletisim" class="py-24 px-5 sm:px-6 border-t border-[#2E7CF6]/10">
+            <div class="max-w-4xl mx-auto text-center reveal">
+                <div class="neva-card-featured rounded-3xl px-6 py-14 sm:px-14 sm:py-20">
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#F8FAFC] mb-6">
+                        Projeni anlat, <span class="text-gradient-cyan">birlikte kuralım.</span>
+                    </h2>
+                    <p class="text-[#94A3B8] text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed mb-10">
+                        İşletmene özel sistem için kısaca anlat, WhatsApp'tan teklif ve örnek akış hazırlayalım.
+                    </p>
+                    <div class="flex flex-col items-center gap-5">
+                        <a href="https://wa.me/905436091818?text=Merhaba%2C%20i%C5%9Fletmeme%20%C3%B6zel%20bir%20sistem%20kurmak%20istiyorum."
+                           target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2 bg-[#2E7CF6] hover:bg-[#2563EB] text-white font-semibold px-8 py-4 rounded-xl transition-all shadow-lg shadow-[#2E7CF6]/25 hover:-translate-y-0.5">
+                            WhatsApp'tan yaz <span aria-hidden="true">→</span>
+                        </a>
+                        <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm font-medium text-[#94A3B8]">
+                            <a href="tel:+905436091818" class="hover:text-[#22D3EE] transition-colors">
+                                Tel: 0543 609 18 18
+                            </a>
+                            <span class="hidden sm:inline text-slate-700">·</span>
+                            <a href="https://instagram.com/nevasystem" target="_blank" rel="noopener noreferrer"
+                               class="hover:text-[#22D3EE] transition-colors">
+                                Instagram: @nevasystem
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 9. FOOTER -->
+    <footer class="border-t border-[#2E7CF6]/15 py-10 px-5 sm:px-6 bg-[#0B1220]/80">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-sm text-[#94A3B8]">
+                <p>© 2026 NEVA · İşletme sistemleri stüdyosu</p>
+                <span class="hidden sm:inline text-slate-700">·</span>
+                <a href="tel:+905436091818" class="hover:text-[#22D3EE] transition-colors">0543 609 18 18</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="https://instagram.com/nevasystem" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+                   class="p-2.5 rounded-xl border border-[#2E7CF6]/25 bg-[#0F172A] text-[#94A3B8] hover:text-[#22D3EE] hover:border-[#22D3EE]/50 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                    </svg>
+                </a>
+                <a href="https://wa.me/905436091818?text=Merhaba%2C%20NEVA%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
+                   target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
+                   class="p-2.5 rounded-xl border border-[#2E7CF6]/25 bg-[#0F172A] text-[#94A3B8] hover:text-[#22D3EE] hover:border-[#22D3EE]/50 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SAĞ ALT SABİT WHATSAPP BUTONU -->
+    <a href="https://wa.me/905436091818?text=Merhaba%2C%20hemen%20bilgi%20almak%20istiyorum."
+       target="_blank" rel="noopener noreferrer" aria-label="WhatsApp ile hemen yaz"
+       class="fixed bottom-6 right-6 z-40 group flex items-center gap-0 hover:gap-2.5 bg-[#0F172A]/95 border border-[#22D3EE]/50 hover:border-[#22D3EE] text-[#F8FAFC] p-3.5 rounded-full wa-fab backdrop-blur-md transition-all duration-300">
+        <span class="max-w-0 overflow-hidden whitespace-nowrap text-sm font-semibold text-[#22D3EE] group-hover:max-w-[140px] group-hover:pl-2 transition-all duration-300">
+            Hemen yaz →
+        </span>
+        <svg class="w-6 h-6 text-[#22D3EE] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        </svg>
     </a>
-    <div class="nav-links">
-      <a href="#sistemler">Sistemler</a>
-      <a href="#nasil">Nasıl çalışır</a>
-      <a href="#fiyat">Fiyat</a>
-      <a href="#sss">SSS</a>
-      <a href="#iletisim">İletişim</a>
+
+    <!-- 21 SEKTÖR DEMO PANELLERİ MODALI -->
+    <div id="demo-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-[#0B1220]/80 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
+        <div id="demo-modal-panel" class="w-full max-w-5xl max-h-[88vh] flex flex-col rounded-3xl bg-[#0F172A] border border-[#22D3EE]/35 shadow-2xl shadow-black/60 overflow-hidden">
+            <!-- Modal Üst Bar -->
+            <div class="p-5 sm:p-6 border-b border-[#2E7CF6]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h3 id="demo-modal-title" class="text-xl sm:text-2xl font-extrabold text-[#F8FAFC]">
+                        21 Sektör <span class="text-gradient-cyan">Demo Paneli</span>
+                    </h3>
+                    <p class="text-sm text-[#94A3B8] mt-1">Sektörünü seç, örnek akışı incele veya bize özel kurulum için yaz.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <div class="relative w-full sm:w-64">
+                        <input id="sector-search" type="text" placeholder="Sektör ara..."
+                               class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#0B1220] border border-[#2E7CF6]/30 text-sm text-[#F8FAFC] placeholder-[#94A3B8] focus:outline-none focus:border-[#22D3EE] transition-colors">
+                        <svg class="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+                        </svg>
+                    </div>
+                    <button id="close-demo-modal" type="button" aria-label="Modalı kapat"
+                            class="p-2.5 rounded-xl border border-slate-700 bg-[#0B1220] text-[#94A3B8] hover:text-white hover:border-[#22D3EE]/50 transition-colors shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Modal İçerik: 21 Sektör Grid -->
+            <div class="p-5 sm:p-6 overflow-y-auto flex-1">
+                <div id="sectors-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- JS ile doldurulacak -->
+                </div>
+                <div id="no-sector-result" class="hidden text-center py-12 text-[#94A3B8]">
+                    Aradığınız sektör bulunamadı. Özel kurulum için WhatsApp'tan yazabilirsiniz.
+                </div>
+            </div>
+        </div>
     </div>
-    <a href="https://wa.me/905436091818?text=DEMO" target="_blank" class="btn btn-primary">Demo</a>
-  </div>
-</nav>
 
-<section class="hero" id="top">
-  <div class="container">
-    <span class="eyebrow" data-aos="fade-up">NEVA · İşletme sistemleri</span>
-    <h1 data-aos="fade-up" data-aos-delay="100">
-      <span>Dağınık işleri</span>
-      <span><span class="accent">tek akışa</span> bağlıyoruz.</span>
-    </h1>
-    <p class="lead" data-aos="fade-up" data-aos-delay="200">NEVA, işletmenin mesajını, randevusunu, siparişini ve raporunu tek sistemde toplayan çalışan yazılımlar kurar. Kurarız, işletiriz, raporlarız.</p>
-    <div class="hero-ctas" data-aos="fade-up" data-aos-delay="300">
-      <a href="https://wa.me/905436091818?text=DEMO" target="_blank" class="btn btn-primary">Demo için yaz</a>
-      <a href="#sistemler" class="btn btn-ghost">Sistemleri incele</a>
-    </div>
-  </div>
-</section>
+    <script>
+        // 1. Scroll Progress Bar & Aktif Navbar (Scroll-Spy)
+        const progressBar = document.getElementById('scroll-progress');
+        const sections = document.querySelectorAll('main section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
 
-<section id="sistemler">
-  <div class="container">
-    <span class="eyebrow" data-aos="fade-up">Ürün ailesi</span>
-    <h2 data-aos="fade-up" data-aos-delay="100">Tek çatı, <span class="accent">sırayla gelen sistemler.</span></h2>
-    <p class="lead" data-aos="fade-up" data-aos-delay="200">21 sektöre hazır demo paneli, canlı çalışan ilk ürün, yolda iki sistem. Hepsi aynı altyapıda.</p>
-    <div class="products">
-      <div class="product" data-aos="fade-up" data-aos-delay="100">
-        <h3>NEVA <span class="accent">Randevu</span></h3>
-        <p>Salon WhatsApp asistanı. Mesaj gelir, saat önerilir, randevu takvime düşer, hatırlatma gider.</p>
-        <span class="badge badge-live">PİLOT AÇIK</span>
-      </div>
-      <div class="product" data-aos="fade-up" data-aos-delay="200">
-        <h3>NEVA <span class="accent">Sıra</span></h3>
-        <p>Servis, iş emri ve plaka takibi. Müşteri yazar, teknisyene düşer, müşteriye haber gider.</p>
-        <span class="badge badge-soon">YOLDA</span>
-      </div>
-      <div class="product" data-aos="fade-up" data-aos-delay="300">
-        <h3>NEVA <span class="accent">Panel</span></h3>
-        <p>KOBİ sipariş-stok-rapor tek panelde. Elle yapılan işi otomatikleştir.</p>
-        <span class="badge badge-soon">YOLDA</span>
-      </div>
-    </div>
-    <div style="margin-top:48px;" data-aos="fade-up" data-aos-delay="400">
-      <a href="https://www.nevawebdesign.com.tr/sistemler" class="btn btn-ghost">21 sektör demo panelini dene</a>
-    </div>
-  </div>
-</section>
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            progressBar.style.width = `${progress}%`;
 
-<section id="nasil" style="background: var(--bg-2);">
-  <div class="container">
-    <span class="eyebrow" data-aos="fade-up">Süreç</span>
-    <h2 data-aos="fade-up" data-aos-delay="100">Nasıl <span class="accent">çalışır?</span></h2>
-    <p class="lead" data-aos="fade-up" data-aos-delay="200">Üç adım. Gerisi bizde.</p>
-    <div class="steps">
-      <div class="step" data-aos="fade-up" data-aos-delay="100">
-        <div class="step-num">01</div>
-        <h3>Kur</h3>
-        <p>Hizmet listesi + çalışma saatlerini birlikte tanımlıyoruz. 30 dakikada sistem hazır.</p>
-      </div>
-      <div class="step" data-aos="fade-up" data-aos-delay="200">
-        <div class="step-num">02</div>
-        <h3>Çalışsın</h3>
-        <p>Mesaj gelir, anında cevap verilir, randevu takvime düşer, hatırlatma otomatik gider.</p>
-      </div>
-      <div class="step" data-aos="fade-up" data-aos-delay="300">
-        <div class="step-num">03</div>
-        <h3>Raporla</h3>
-        <p>Gelen mesaj, cevap süresi, randevu sayısı, gelmeyen oranı — ay sonunda tek sayfa rapor.</p>
-      </div>
-    </div>
-  </div>
-</section>
+            let currentId = '';
+            sections.forEach(sec => {
+                const top = sec.offsetTop - 160;
+                if (scrollTop >= top) {
+                    currentId = sec.getAttribute('id');
+                }
+            });
 
-<section id="fark">
-  <div class="container">
-    <span class="eyebrow" data-aos="fade-up">Fark</span>
-    <h2 data-aos="fade-up" data-aos-delay="100">Yazılım mı, <span class="accent">sistem mi?</span></h2>
-    <p class="lead" data-aos="fade-up" data-aos-delay="200">Hazır yazılım güzel; ama salon sahibi yazılımcı değil. NEVA anahtar teslim.</p>
-    <div class="compare">
-      <div class="compare-col" data-aos="fade-right" data-aos-delay="100">
-        <h3>Yazılım <span class="accent">almak</span></h3>
-        <ul class="compare-list">
-          <li>Sen kurarsın</li>
-          <li>Sen ayarlarsın</li>
-          <li>Sen takip edersin</li>
-          <li>Sen rapor çıkarırsın</li>
-        </ul>
-        <span class="compare-tag tag-them">SENDE</span>
-      </div>
-      <div class="compare-col ours" data-aos="fade-left" data-aos-delay="200">
-        <h3>Sistem <span class="accent">kurdurmak</span></h3>
-        <ul class="compare-list">
-          <li>Kurulum bizden</li>
-          <li>İşletme bizden</li>
-          <li>Takip bizden</li>
-          <li>Rapor bizden</li>
-        </ul>
-        <span class="compare-tag tag-us">BİZDE</span>
-      </div>
-    </div>
-  </div>
-</section>
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${currentId}`) {
+                    link.classList.add('active');
+                }
+            });
+        }, { passive: true });
 
-<section id="fiyat" style="background: var(--bg-2);">
-  <div class="container">
-    <span class="eyebrow" data-aos="fade-up">Fiyat</span>
-    <h2 data-aos="fade-up" data-aos-delay="100">Ulaşılabilir <span class="accent">çözümler.</span></h2>
-    <p class="lead" data-aos="fade-up" data-aos-delay="200">İşletmenin ölçeğine göre iki model. Özel ihtiyaçlar için teklife özel teklif.</p>
-    <div class="pricing">
-      <div class="price featured" data-aos="fade-up" data-aos-delay="100">
-        <h3>NEVA Randevu <span class="accent">· Kur & İşlet</span></h3>
-        <div class="amount">1.500 TL<small>/ay</small></div>
-        <p class="renew">2 hafta pilot 1.500 TL · değmezse devam yok</p>
-        <ul>
-          <li>Kurulum + işletme + sonuç raporu</li>
-          <li>Salonun kendi WhatsApp numarasından</li>
-          <li>Otomatik hatırlatma (24s, 2s, 15dk)</li>
-          <li>Google Takvim senkronu</li>
-          <li>Her cevap kontrolümüzden geçer</li>
-        </ul>
-        <a href="https://wa.me/905436091818?text=DEMO" target="_blank" class="btn btn-primary">Pilot için yaz</a>
-      </div>
-      <div class="price" data-aos="fade-up" data-aos-delay="200">
-        <h3>NEVA Randevu Panel <span class="accent">· Kendin kullan</span></h3>
-        <div class="amount">400 TL<small>/ay</small></div>
-        <p class="renew">Abonelik, istemediğin ay ödeme</p>
-        <ul>
-          <li>Randevu paneli + takvim + rapor</li>
-          <li>Kurulum bizden</li>
-          <li>İşletme ve takip sizden</li>
-        </ul>
-        <a href="https://wa.me/905436091818?text=DEMO" target="_blank" class="btn btn-ghost">Sor</a>
-      </div>
-      <div class="price" data-aos="fade-up" data-aos-delay="300">
-        <h3>Özel <span class="accent">yazılım</span></h3>
-        <div class="amount">Teklif<small> özel</small></div>
-        <p class="renew">Web · E-ticaret · Yönetim sistemi</p>
-        <ul>
-          <li>İşletmeye özel kapsam</li>
-          <li>Mobil uyumlu tasarım</li>
-          <li>Yayın + destek</li>
-        </ul>
-        <a href="https://wa.me/905436091818?text=DEMO" target="_blank" class="btn btn-ghost">Teklif al</a>
-      </div>
-    </div>
-    <p class="fine-print" data-aos="fade-up">Fiyatlar başlangıç kapsamıdır. Alan adı, barındırma ve vergiler ayrıca değerlendirilir.</p>
-  </div>
-</section>
+        // 2. Mobil Menü Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('icon-open');
+        const iconClose = document.getElementById('icon-close');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
 
-<section id="sss">
-  <div class="container">
-    <span class="eyebrow" data-aos="fade-up">Sık sorulanlar</span>
-    <h2 data-aos="fade-up" data-aos-delay="100">Sık <span class="accent">sorulanlar.</span></h2>
-    <div class="faq">
-      <div class="faq-item" data-aos="fade-up" data-aos-delay="100">
-        <div class="faq-q">Kendi numaram mı?</div>
-        <div class="faq-a">Evet. Müşterilerin alıştığı numara kullanılır. QR veya eşleştirme koduyla bağlanır, siz hiçbir şey kurmazsınız.</div>
-      </div>
-      <div class="faq-item" data-aos="fade-up" data-aos-delay="150">
-        <div class="faq-q">Bot mu konuşur?</div>
-        <div class="faq-a">İlk 2 hafta her cevap bizim kontrolümüzden geçer. Sistemi salonunuza birlikte eğitiriz. Sonra isterseniz tamamen otomatiğe geçer.</div>
-      </div>
-      <div class="faq-item" data-aos="fade-up" data-aos-delay="200">
-        <div class="faq-q">Verilerim nerede?</div>
-        <div class="faq-a">Salonun kendi takviminde ve panelinde. Üçüncü taraf pazaryerine aktarılmaz.</div>
-      </div>
-      <div class="faq-item" data-aos="fade-up" data-aos-delay="250">
-        <div class="faq-q">İşe yaramazsa?</div>
-        <div class="faq-a">Pilot sonunda rapor: kaç mesaj, kaç randevu, kaç gelmeyen. Değmezse devam yok. Abonelik kendiliğinden yenilenmez.</div>
-      </div>
-      <div class="faq-item" data-aos="fade-up" data-aos-delay="300">
-        <div class="faq-q">Müşteri uygulama indirmek zorunda mı?</div>
-        <div class="faq-a">Hayır. Müşteriler zaten kullandıkları WhatsApp'tan yazar. Ekstra uygulama yok, ekstra link yok.</div>
-      </div>
-    </div>
-  </div>
-</section>
+        function toggleMobileMenu() {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            iconOpen.classList.toggle('hidden', !isHidden);
+            iconClose.classList.toggle('hidden', isHidden);
+            mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+        }
 
-<section id="portfoy" style="background: var(--bg-2);">
-  <div class="container">
-    <span class="eyebrow" data-aos="fade-up">Portföy</span>
-    <h2 data-aos="fade-up" data-aos-delay="100">Fikirden ekrana, <span class="accent">işe yarayan projeler.</span></h2>
-    <div class="portfolio">
-      <a class="project" href="#" data-aos="fade-up" data-aos-delay="100">
-        <div class="kind">Web projesi</div>
-        <h3>Cadde Burger & Hot Dog</h3>
-        <p>Yiyecek-içecek sektörüne yönelik dijital marka ve sipariş deneyimi.</p>
-      </a>
-      <a class="project" href="#" data-aos="fade-up" data-aos-delay="200">
-        <div class="kind">Portföy</div>
-        <h3>MYB Akademi</h3>
-        <p>Eğitim odaklı web projesi.</p>
-      </a>
-      <a class="project" href="#" data-aos="fade-up" data-aos-delay="300">
-        <div class="kind">Portföy</div>
-        <h3>Hayal Garden</h3>
-        <p>Marka web projesi.</p>
-      </a>
-    </div>
-  </div>
-</section>
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('hidden')) toggleMobileMenu();
+            });
+        });
 
-<section class="contact" id="iletisim">
-  <div class="container">
-    <span class="eyebrow" data-aos="fade-up">İletişim</span>
-    <h2 data-aos="fade-up" data-aos-delay="100">Projeni anlat, <span class="accent">birlikte kuralım.</span></h2>
-    <p class="lead" data-aos="fade-up" data-aos-delay="200">İşletmene özel sistem için kısaca anlat. WhatsApp'tan teklif ve örnek akış hazırlayalım.</p>
-    <div class="contact-actions" data-aos="fade-up" data-aos-delay="300">
-      <a href="https://wa.me/905436091818?text=DEMO" target="_blank" class="btn btn-primary">WhatsApp'tan yaz</a>
-      <a href="https://www.instagram.com/nevasystem/" target="_blank" class="btn btn-ghost">Instagram: @nevasystem</a>
-    </div>
-  </div>
-</section>
+        // 3. IntersectionObserver ile Yumuşak Reveal
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
 
-<footer>
-  <div class="container foot-inner">
-    <div>© 2026 NEVA · İşletme sistemleri stüdyosu</div>
-    <div class="foot-links">
-      <a href="https://www.instagram.com/nevasystem/" target="_blank">Instagram</a>
-      <a href="https://wa.me/905436091818?text=DEMO" target="_blank">WhatsApp</a>
-      <a href="https://www.nevawebdesign.com.tr/sistemler">Demo paneller</a>
-    </div>
-  </div>
-</footer>
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-<script>
-  // Initialize AOS
-  AOS.init({
-    duration: 800,
-    easing: 'ease-out-cubic',
-    once: true,
-    offset: 100
-  });
+        // 4. Kartlarda Fareyi Takip Eden Spotlight Işık Efekti
+        document.querySelectorAll('.neva-card, .neva-card-featured').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+            });
+        });
 
-  // Navbar scroll effect
-  const navbar = document.getElementById('navbar');
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 50) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
-    }
-  });
+        // 5. SSS Akordeon
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            item.querySelector('.faq-trigger').addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                faqItems.forEach(i => i.classList.remove('active'));
+                if (!isActive) item.classList.add('active');
+            });
+        });
 
-  // FAQ accordion
-  document.querySelectorAll('.faq-item').forEach(item => {
-    item.querySelector('.faq-q').addEventListener('click', () => {
-      item.classList.toggle('open');
-    });
-  });
-</script>
+        // 6. 21 Sektör Demo Modalı
+        const sectors = [
+            "Berber", "Kuaför", "Güzellik Merkezi", "Diş Kliniği", "Oto Servis",
+            "Restoran", "Kafe", "Veteriner", "Fizyoterapi", "Diyetisyen",
+            "Spor Salonu", "Pilates", "Emlak", "Temizlik", "Teknik Servis",
+            "Pet Shop", "Optik", "Hukuk", "Eğitim", "Organizasyon", "Butik"
+        ];
 
+        const sectorsGrid = document.getElementById('sectors-grid');
+        const noSectorResult = document.getElementById('no-sector-result');
+        const sectorSearch = document.getElementById('sector-search');
+        const demoModal = document.getElementById('demo-modal');
+        const openModalBtn = document.getElementById('open-demo-modal');
+        const closeModalBtn = document.getElementById('close-demo-modal');
+
+        function renderSectors(filter = '') {
+            const q = filter.trim().toLocaleLowerCase('tr-TR');
+            const filtered = sectors.filter(s => s.toLocaleLowerCase('tr-TR').includes(q));
+            sectorsGrid.innerHTML = '';
+
+            if (filtered.length === 0) {
+                noSectorResult.classList.remove('hidden');
+                return;
+            }
+            noSectorResult.classList.add('hidden');
+
+            filtered.forEach(sector => {
+                const waText = encodeURIComponent(`Merhaba, ${sector} sektörü için NEVA demo paneli hakkında bilgi almak ve bana göre kurulum yaptırmak istiyorum.`);
+                const card = document.createElement('div');
+                card.className = 'rounded-2xl p-5 bg-[#0B1220] border border-[#2E7CF6]/20 hover:border-[#22D3EE]/50 transition-all flex flex-col justify-between gap-4';
+                card.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-bold text-base text-[#F8FAFC]">${sector}</h4>
+                        <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#22D3EE]/10 text-[#22D3EE] border border-[#22D3EE]/25">Demo</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <a href="https://wa.me/905436091818?text=${encodeURIComponent('Merhaba, ' + sector + ' canlı demo önizleme linkini paylaşabilir misiniz?')}"
+                           target="_blank" rel="noopener noreferrer"
+                           class="flex-1 text-center text-xs font-semibold py-2.5 px-3 rounded-lg border border-slate-700 hover:border-[#22D3EE]/50 text-[#CBD5E1] hover:text-white transition-colors">
+                            Canlı Önizle ↗
+                        </a>
+                        <a href="https://wa.me/905436091818?text=${waText}"
+                           target="_blank" rel="noopener noreferrer"
+                           class="flex-1 text-center text-xs font-semibold py-2.5 px-3 rounded-lg bg-[#2E7CF6] hover:bg-[#2563EB] text-white transition-colors">
+                            Bana göre kur
+                        </a>
+                    </div>
+                `;
+                sectorsGrid.appendChild(card);
+            });
+        }
+
+        function openModal() {
+            renderSectors(sectorSearch.value);
+            demoModal.classList.remove('hidden');
+            demoModal.classList.add('flex');
+            requestAnimationFrame(() => demoModal.classList.add('open'));
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            demoModal.classList.remove('open');
+            setTimeout(() => {
+                demoModal.classList.add('hidden');
+                demoModal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }, 220);
+        }
+
+        openModalBtn.addEventListener('click', openModal);
+        closeModalBtn.addEventListener('click', closeModal);
+        demoModal.addEventListener('click', (e) => {
+            if (e.target === demoModal) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && demoModal.classList.contains('open')) closeModal();
+        });
+        sectorSearch.addEventListener('input', (e) => renderSectors(e.target.value));
+    </script>
 </body>
 </html>
